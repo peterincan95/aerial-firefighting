@@ -225,6 +225,45 @@ const imageryShader = /* glsl */ `
   }
 `;
 
+// Runways are drawn into the terrain shader as anti-aliased rectangles, so they sit exactly on
+// the surface at every LOD with no z-fighting. Each runway is two uniforms: centre x/z plus unit
+// direction, and half length / half width (world metres).
+export const MAX_RUNWAYS = 32;
+const runwayUniforms = {
+  uRunwayA: { value: Array.from({ length: MAX_RUNWAYS }, () => new THREE.Vector4()) },
+  uRunwayB: { value: Array.from({ length: MAX_RUNWAYS }, () => new THREE.Vector2()) },
+  uRunwayCount: { value: 0 },
+  uRunwayColor: { value: new THREE.Color(CONFIG.runwayColor) },
+  uRunwayOpacity: { value: CONFIG.runwayOpacity },
+};
+
+const runwayShader = /* glsl */ `
+  #define MAX_RUNWAYS ${MAX_RUNWAYS}
+  uniform vec4 uRunwayA[MAX_RUNWAYS];
+  uniform vec2 uRunwayB[MAX_RUNWAYS];
+  uniform int uRunwayCount;
+  uniform vec3 uRunwayColor;
+  uniform float uRunwayOpacity;
+  varying vec2 vWorldXZ;
+  // Fraction of this pixel covered by a runway. Edges are filtered over one pixel, so a runway
+  // narrower than a pixel fades out with distance instead of shimmering.
+  float runwayCoverage() {
+    float px = max(length(fwidth(vWorldXZ)), 1e-3);
+    float cover = 0.0;
+    for (int i = 0; i < MAX_RUNWAYS; i++) {
+      if (i >= uRunwayCount) break;
+      vec4 a = uRunwayA[i];
+      vec2 hb = uRunwayB[i];   // half length, half width
+      vec2 d = vWorldXZ - a.xy;
+      vec2 q = abs(vec2(dot(d, a.zw), dot(d, vec2(-a.w, a.z))));
+      // box-filtered coverage of [-hb, hb] over a pixel-wide footprint, per axis
+      vec2 c = clamp((min(q + 0.5 * px, hb) - max(q - 0.5 * px, -hb)) / px, 0.0, 1.0);
+      cover = max(cover, c.x * c.y);
+    }
+    return cover * uRunwayOpacity;
+  }
+`;
+
 function buildMaterial(lv) {
   // Object-space normal map: lighting comes entirely from the baked normals, so the mesh
   // needs no normal attribute of its own
@@ -237,16 +276,21 @@ function buildMaterial(lv) {
     aoMap: lv.aoMap,
     aoMapIntensity: CONFIG.aoIntensity,
   });
-  if (lv.imagery) {
-    mat.onBeforeCompile = (shader) => {
-      Object.assign(shader.uniforms, imageryUniforms, { uImagery: { value: lv.imagery } });
-      shader.fragmentShader = shader.fragmentShader
-        .replace('#include <common>', `#include <common>\n${imageryShader}`)
-        // vAoMapUv is the terrain uv (the AO map covers the level exactly like the imagery)
-        .replace('#include <color_fragment>', `#include <color_fragment>
-          diffuseColor.rgb = blendImagery(diffuseColor.rgb, texture2D(uImagery, vAoMapUv).rgb);`);
-    };
-  }
+  const imagery = !!lv.imagery;
+  mat.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, imageryUniforms, runwayUniforms, { uImagery: { value: lv.imagery } });
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec2 vWorldXZ;')
+      .replace('#include <begin_vertex>', `#include <begin_vertex>
+        vWorldXZ = (modelMatrix * vec4(transformed, 1.0)).xz;`);
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', `#include <common>\n${imageryShader}\n${runwayShader}`)
+      // vAoMapUv is the terrain uv (the AO map covers the level exactly like the imagery)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        ${imagery ? 'diffuseColor.rgb = blendImagery(diffuseColor.rgb, texture2D(uImagery, vAoMapUv).rgb);' : ''}
+        diffuseColor.rgb = mix(diffuseColor.rgb, uRunwayColor, runwayCoverage());`);
+  };
+  mat.customProgramCacheKey = () => `terrain-${imagery}`;
   return mat;
 }
 
@@ -344,6 +388,21 @@ export async function createTerrain(terrainMeta) {
       imageryUniforms.uImageryMode.value = Math.max(0, BLEND_MODES.indexOf(CONFIG.imageryBlendMode));
       imageryUniforms.uImageryBrightness.value = CONFIG.imageryBrightness;
       imageryUniforms.uImagerySaturation.value = CONFIG.imagerySaturation;
+    },
+    // Runway rectangles: [{x, z, dx, dz, halfLength, halfWidth}] in world metres
+    setRunways(list) {
+      const n = Math.min(list.length, MAX_RUNWAYS);
+      if (list.length > MAX_RUNWAYS) console.warn(`only the first ${MAX_RUNWAYS} runways are drawn`);
+      for (let i = 0; i < n; i++) {
+        const r = list[i];
+        runwayUniforms.uRunwayA.value[i].set(r.x, r.z, r.dx, r.dz);
+        runwayUniforms.uRunwayB.value[i].set(r.halfLength, r.halfWidth);
+      }
+      runwayUniforms.uRunwayCount.value = n;
+    },
+    refreshRunways() {
+      runwayUniforms.uRunwayColor.value.set(CONFIG.runwayColor);
+      runwayUniforms.uRunwayOpacity.value = CONFIG.runwayOpacity;
     },
     extent: { xMin: wide.xMin, xMax: wide.xMax, zMin: wide.zMin, zMax: wide.zMax },
     narrowExtent: { xMin: narrow.xMin, xMax: narrow.xMax, zMin: narrow.zMin, zMax: narrow.zMax },
