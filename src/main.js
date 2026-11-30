@@ -9,6 +9,7 @@ import { COPY, PANEL_COPY } from './strings.js';
 import { createTerrain, BLEND_MODES } from './terrain.js';
 import { createTrails } from './trails.js';
 import { createHeads } from './heads.js';
+import { createAirports } from './airports.js';
 import { createTimeline } from './timeline.js';
 import { createCameraFx } from './fx.js';
 import { createCameraRig } from './camera.js';
@@ -20,7 +21,8 @@ const loadingEl = document.getElementById('loading');
 loadingEl.querySelector('.loading-text').textContent = COPY.loading;
 
 async function init() {
-  const meta = await fetch(CONFIG.dataPath + 'meta.json').then((r) => r.json());
+  const json = (file) => fetch(CONFIG.dataPath + file).then((r) => r.json());
+  const [meta, airportList] = await Promise.all([json('meta.json'), json('airports.json')]);
   const traces = new Float32Array(
     await fetch(CONFIG.dataPath + meta.flights.file).then((r) => r.arrayBuffer()),
   );
@@ -52,6 +54,9 @@ async function init() {
   // ---------- Content ----------
   const terrain = await createTerrain(meta.terrain);
   world.add(terrain.mesh);
+
+  const airports = createAirports(airportList, terrain);
+  world.add(airports.points);
 
   const trails = createTrails(traces, meta.tracks);
   world.add(trails.mesh, trails.depthMesh);
@@ -132,6 +137,11 @@ async function init() {
       { key: 'headPointSize', label: PANEL_COPY.headPointSize, min: 1, max: 30, step: 0.5, apply: () => heads.refresh() },
       { key: 'headPointIntensity', label: PANEL_COPY.headPointIntensity, min: 0, max: 4, step: 0.05,
         apply: () => heads.refresh() },
+      { section: PANEL_COPY.sectionAirports },
+      { key: 'runwayOpacity', label: PANEL_COPY.runwayOpacity, min: 0, max: 1, step: 0.01, apply: () => airports.refresh() },
+      { key: 'airportMarkerSize', label: PANEL_COPY.airportMarkerSize, min: 4, max: 40, step: 1, apply: () => airports.refresh() },
+      { key: 'airportMarkerOpacity', label: PANEL_COPY.airportMarkerOpacity, min: 0, max: 1, step: 0.01,
+        apply: () => airports.refresh() },
       { section: PANEL_COPY.sectionLighting },
       { key: 'skyIntensity', label: PANEL_COPY.skyIntensity, min: 0, max: 5, step: 0.05,
         apply: (v) => { sky.intensity = v; } },
@@ -189,6 +199,7 @@ async function init() {
     trails.setResolution(w * pr, h * pr);
     terrain.setLodScale(h * pr, camera.fov);
     heads.setPixelRatio(pr);
+    airports.setPixelRatio(pr);
   }
   new ResizeObserver(resize).observe(canvas);
   resize();
@@ -214,7 +225,7 @@ async function init() {
 
   // Handy for tuning from the dev console (dev server only)
   if (import.meta.env.DEV) {
-    window.__viz = { scene, camera, rig, terrain, trails, heads, timeline, bloom, fx, meta, renderer, composer, world, CONFIG };
+    window.__viz = { scene, camera, rig, terrain, trails, heads, airports, timeline, bloom, fx, meta, renderer, composer, world, CONFIG };
   }
 }
 

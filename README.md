@@ -35,6 +35,9 @@ panel isn't included in production builds.
   resolution by on-screen error. Shading comes from baked object-space normal
   maps and sky-view (ambient occlusion) maps; Sentinel-2 imagery is blended in
   with a selectable blend mode.
+- **Airports** (`src/airports.js`): runways are painted into the terrain
+  shader as filtered rectangles, so they sit on the surface at every LOD; each
+  airport also has a constant-size ring marker.
 - **Trails** (`src/trails.js`) are one instanced draw call coloured by
   aircraft role. The shader hides future segments and fades by age, so
   scrubbing only changes a uniform.
@@ -54,6 +57,8 @@ Python (GDAL, numpy, scipy, pandas, pyproj, requests). Only
 - `lo_res_terrain/*.tif` and `hi_res_terrain/*.tif`: USGS 3DEP 1″ and 1/3″
   DEM tiles covering the boxes.
 - `aircraft_locations.json`: one GeoJSON point per position report.
+- `airport_locations.json` and `runway_locations.json`: airport points
+  (OurAirports) and FAA runway polygons.
 
 Then run, in order:
 
@@ -62,3 +67,5 @@ Then run, in order:
 3. `scripts/prep_imagery.py`: cloud-free pre-fire Sentinel-2 composites from
    Microsoft Planetary Computer (downloads several GB on the first run; scenes
    are cached in `scripts/.cache/`).
+4. `scripts/prep_airports.py`: the airports with aircraft on the ground during
+   the time window, and their runways.

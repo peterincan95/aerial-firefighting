@@ -23,6 +23,13 @@ export const CONFIG = {
   terrainLodError: 1.5,        // px — max on-screen height error before a finer mesh is used
   terrainLodHysteresis: 0.1,   // fraction of the switch distance, stops flicker at the boundary
 
+  // Airports and runways (only the fields the aircraft used)
+  runwayColor: '#e8ecef',
+  runwayOpacity: 0.85,         // how strongly runways are painted over the terrain
+  airportColor: '#ffffff',
+  airportMarkerSize: 14,       // px
+  airportMarkerOpacity: 0.8,
+
   // Lighting
   skyColor: '#c4d3e0',
   groundColor: '#2a3036',

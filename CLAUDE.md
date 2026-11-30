@@ -32,5 +32,6 @@
   (`import.meta.env.DEV`). Keep it that way.
 - `data/` source files are gitignored (except `scene_boundary.json`);
   `public/data/` is the committed output of the scripts in `scripts/`, run in
-  order: `prep_terrain.py`, `prep_flights.py`, `prep_imagery.py`.
+  order: `prep_terrain.py`, `prep_flights.py`, `prep_imagery.py`,
+  `prep_airports.py`.
 - `docs/build-guide.md` is the shared guide for apps like this one.
