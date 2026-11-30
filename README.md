@@ -1,0 +1,64 @@
+# Aerial Firefighting
+
+A 3D playback of the aircraft that fought the Palisades fire, 06:30 Jan 9 to
+06:30 Jan 10 2025 (Pacific time): flight tracks drawn as glowing trails over
+USGS terrain and pre-fire Sentinel-2 imagery, in UTM zone 11N. Vite + three.js,
+no framework.
+
+## Running
+
+```
+npm install
+npm run dev
+```
+
+The dev server shows a settings panel for tuning the look, imagery blend,
+trails, lighting, camera, depth of field and motion blur. **Copy settings**
+puts the current values on the clipboard as lines for `src/config.js`. The
+panel isn't included in production builds.
+
+## Controls
+
+- **Scroll / pinch:** zoom, with momentum. Tilt follows zoom, from top-down
+  when zoomed out to `tiltMax` degrees when zoomed in.
+- **Left-drag / one finger:** pan.
+- **Right-drag / two fingers:** orbit around the centre of the view. Only when
+  zoomed in; the overview always turns back to north-up.
+- **Timeline:** play/pause, scrub, playback speed. Space plays/pauses, arrow
+  keys step 10 min.
+
+## How it works
+
+- **Terrain** (`src/terrain.js`) has two levels: a ~396 km wide area from the
+  1″ DEM and a ~56 km detailed area around the fire from the 1/3″ DEM, stitched
+  without cracks. Each level is split into LOD tiles that switch mesh
+  resolution by on-screen error. Shading comes from baked object-space normal
+  maps and sky-view (ambient occlusion) maps; Sentinel-2 imagery is blended in
+  with a selectable blend mode.
+- **Trails** (`src/trails.js`) are one instanced draw call coloured by
+  aircraft role. The shader hides future segments and fades by age, so
+  scrubbing only changes a uniform.
+- **Camera** (`src/camera.js`) is OrbitControls with tilt tied to zoom, a
+  zoom-speed ramp, wheel momentum and a north lock when zoomed out.
+- **Post effects** (`src/fx.js`): the scene renders once to a target with a
+  depth texture that feeds depth of field and camera motion blur; bloom runs
+  last at half resolution.
+
+## Data
+
+`public/data/` is built by the scripts in `scripts/`, run with the ArcGIS Pro
+Python (GDAL, numpy, scipy, pandas, pyproj, requests). Only
+`data/scene_boundary.json` is in git; to rebuild, put these in `data/`:
+
+- `scene_boundary.json`: "Wide" and "Narrow" boxes in EPSG:26911.
+- `lo_res_terrain/*.tif` and `hi_res_terrain/*.tif`: USGS 3DEP 1″ and 1/3″
+  DEM tiles covering the boxes.
+- `aircraft_locations.json`: one GeoJSON point per position report.
+
+Then run, in order:
+
+1. `scripts/prep_terrain.py`: heights, normal and AO maps for both levels.
+2. `scripts/prep_flights.py`: tracks clipped to the time window.
+3. `scripts/prep_imagery.py`: cloud-free pre-fire Sentinel-2 composites from
+   Microsoft Planetary Computer (downloads several GB on the first run; scenes
+   are cached in `scripts/.cache/`).

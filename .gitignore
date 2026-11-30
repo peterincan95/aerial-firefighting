@@ -1,0 +1,15 @@
+# Source data stays local: DEM tiles are ~1.7 GB and the flight tracks are third-party data.
+# See the README to rebuild public/data.
+data/*
+!data/scene_boundary.json
+gis/
+
+# Reference images
+inspo/
+
+node_modules/
+dist/
+*.log
+.DS_Store
+__pycache__/
+scripts/.cache/
