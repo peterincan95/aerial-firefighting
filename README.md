@@ -1,6 +1,6 @@
 # Aerial Firefighting
 
-A 3D playback of the aircraft that fought the Palisades fire, 06:30 Jan 9 to
+A 3D playback of the aircraft that fought the Palisades fire, 07:30 Jan 9 to
 06:30 Jan 10 2025 (Pacific time): flight tracks drawn as glowing trails over
 USGS terrain and pre-fire Sentinel-2 imagery, in UTM zone 11N. Vite + three.js,
 no framework.
@@ -37,7 +37,14 @@ panel isn't included in production builds.
   with a selectable blend mode.
 - **Airports** (`src/airports.js`): runways are painted into the terrain
   shader as filtered rectangles, so they sit on the surface at every LOD; each
-  airport also has a constant-size ring marker.
+  airport also has a constant-size ring marker and a name label
+  (`src/labels.js`) that stands upright when the view is tilted and lies flat
+  on the ground in the overview. Labels are drawn after post-processing so they
+  stay crisp, and labels that would overlap a busier airport's fade out.
+- **Time of day** (`src/daylight.js`): the sun's real position over the
+  scene at the playback time sets the sky and sun light brightness and colour
+  (night, twilight, golden hour, day; stops in `config.js`) and the sun's
+  direction. The baked AO doesn't change.
 - **Trails** (`src/trails.js`) are one instanced draw call coloured by
   aircraft role. The shader hides future segments and fades by age, so
   scrubbing only changes a uniform.
