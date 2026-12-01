@@ -137,7 +137,7 @@ export const CONFIG = {
   motionBlur: 1.45,            // fraction of each frame's camera motion smeared
   motionBlurMax: 0.06,         // cap on blur length, fraction of screen
 
-  // Playback (data spans 23 h, 07:30 Jan 9 – 06:30 Jan 10 Pacific)
+  // Playback (data spans 16.5 h, 07:30 Jan 9 – 00:00 Jan 10 Pacific)
   speeds: [60, 300, 900, 1800, 3600],
   defaultSpeed: 300,
   keyboardStep: 600,           // s per arrow-key press
