@@ -265,7 +265,19 @@ html, body {
 .tl-btn:hover { background: rgba(255, 255, 255, 0.1); }
 .tl-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 .tl-btn svg { width: 20px; height: 20px; fill: currentColor; }
-.tl-speed { min-width: 48px; color: var(--text-dim); }
+.tl-speed {
+  min-width: 44px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-dim);
+}
+.tl-speeds { flex: none; display: flex; align-items: center; gap: 2px; }
+.tl-step { min-width: 28px; height: 28px; padding: 0; color: var(--text-dim); }
+.tl-step svg { width: 16px; height: 16px; }
+.tl-step:hover:not(:disabled) { color: var(--text); }
+.tl-step:disabled { opacity: 0.3; cursor: default; background: none; }
 
 .tl-time {
   flex: none;

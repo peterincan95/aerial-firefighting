@@ -9,6 +9,8 @@ export const COPY = {
   playLabel: 'Play',
   pauseLabel: 'Pause',
   speedLabel: 'Playback speed',
+  slowerLabel: 'Slower',
+  fasterLabel: 'Faster',
   timelineLabel: 'Playback time',
   zoomToFireLabel: 'Zoom to fire',
   followLabel: 'Follow',
