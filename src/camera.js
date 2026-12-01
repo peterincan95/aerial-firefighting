@@ -95,12 +95,14 @@ export function createCameraRig(camera, domElement, terrain, startTarget) {
   // replace OrbitControls' wheel zoom while keeping its middle-drag dolly.
   const NOTCH_LOG = Math.log(1 / 0.95);          // OrbitControls: one 100 px notch at speed 1
   let zoomVel = 0;
+  let move = null;      // camera move in progress (see applyMove)
   domElement.addEventListener('wheel', (e) => {
     e.preventDefault();
     e.stopImmediatePropagation();
     const px = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 600 : 1);
     const tau = Math.max(CONFIG.zoomMomentum, 0.01);
     zoomVel += (px / 100) * NOTCH_LOG / tau;
+    if (move) move.toDist = null;            // the user's zoom wins over a camera move
   }, { capture: true, passive: false });
 
   const offset = new THREE.Vector3();
@@ -138,11 +140,68 @@ export function createCameraRig(camera, domElement, terrain, startTarget) {
     camera.lookAt(controls.target);
   }
 
+  // ---- Camera moves and following ----
+  // A move eases the target, zoom distance (on a log scale) and optionally heading from where
+  // they are to a destination over CONFIG.cameraFlyTime. When following, the destination is
+  // the aircraft's current position, re-read every frame, and the target stays locked to it
+  // once the move is done. User input takes over: a wheel zoom ends the zoom part of a move,
+  // an orbit ends the heading part, and a pan ends the move and the follow.
+  let follow = null;    // (out: Vector3) => world position, or null
+  let onFollowEnd = null;
+  const dest = new THREE.Vector3();
+  const easeInOut = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+
+  function startMove(to, toDist, toAz) {
+    move = {
+      from: controls.target.clone(),
+      fromDist: controls.getDistance(),
+      toDist,
+      fromAz: controls.getAzimuthalAngle(),
+      toAz,
+      to,
+      elapsed: 0,
+    };
+  }
+  function endFollow() {
+    if (!follow) return;
+    follow = null;
+    const cb = onFollowEnd;
+    onFollowEnd = null;
+    cb?.();
+  }
+
+  domElement.addEventListener('pointerdown', (e) => {
+    if (e.button === 0) { move = null; endFollow(); }        // pan
+    else if (move) move.toAz = null;                         // orbit
+  }, { capture: true });
+
+  function applyMove(dt) {
+    if (!move && !follow) return;
+    if (follow) follow(dest); else dest.copy(move.to);
+    let dist = controls.getDistance();
+    let az = controls.getAzimuthalAngle();
+    if (move) {
+      move.elapsed += dt;
+      const k = easeInOut(Math.min(move.elapsed / Math.max(CONFIG.cameraFlyTime, 0.01), 1));
+      controls.target.lerpVectors(move.from, dest, k);
+      if (move.toDist !== null) dist = Math.exp(THREE.MathUtils.lerp(Math.log(move.fromDist), Math.log(move.toDist), k));
+      if (move.toAz !== null) {
+        const d = Math.atan2(Math.sin(move.toAz - move.fromAz), Math.cos(move.toAz - move.fromAz));
+        az = move.fromAz + d * k;
+      }
+      if (k >= 1) move = null;
+    } else {
+      controls.target.copy(dest);
+    }
+    placeCamera(dist, az);
+  }
+
   function update(dt) {
     controls.zoomSpeed = zoomSpeedFor(controls.getDistance());
     controls.minDistance = CONFIG.minZoomDistance;
     controls.maxDistance = Math.max(CONFIG.maxZoomDistance, CONFIG.minZoomDistance);
     applyZoomMomentum(dt);
+    applyMove(dt);
     applyTilt(dt);
     controls.update();
 
@@ -156,7 +215,7 @@ export function createCameraRig(camera, domElement, terrain, startTarget) {
       t.x = cx;
       t.z = cz;
     }
-    const g = groundAt(t.x, t.z);
+    const g = follow ? null : groundAt(t.x, t.z);   // a followed aircraft sets its own height
     if (g !== null) {
       const dy = (g - t.y) * (1 - Math.exp(-dt * 6));
       t.y += dy;
@@ -178,6 +237,24 @@ export function createCameraRig(camera, domElement, terrain, startTarget) {
     controls,
     update,
     setDistance(d) { placeCamera(d, controls.getAzimuthalAngle()); },
+    // Ease the view to a ground point (x, z) at a zoom distance, north-up
+    flyTo(x, z, distance) {
+      endFollow();
+      startMove(new THREE.Vector3(x, groundAt(x, z) ?? controls.target.y, z), distance, 0);
+    },
+    // Ease onto a moving point and stay on it; getPosition(out) fills a world-space Vector3.
+    // onEnd runs if the user pans away (not when stopFollowing is called).
+    follow(getPosition, distance, onEnd) {
+      follow = getPosition;
+      onFollowEnd = onEnd;
+      startMove(null, distance, null);
+    },
+    stopFollowing() {
+      if (!follow) return;
+      follow = null;
+      onFollowEnd = null;
+      move = null;
+    },
     get tiltAmount() { return tiltAmountFor(controls.getDistance()); },
     get distance() { return controls.getDistance(); },
     get azimuth() { return controls.getAzimuthalAngle(); },

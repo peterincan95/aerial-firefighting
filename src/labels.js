@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import '@fontsource/jost/500.css';
 import { CONFIG } from './config.js';
 
 // Airport name labels. Each is a textured quad of constant screen size, hinged at its bottom
@@ -42,7 +41,7 @@ const smoothstep = (a, b, x) => {
 };
 
 export async function createAirportLabels(airports, terrain, renderer) {
-  // The canvas needs the font loaded before drawing (falls through the stack if Futura is absent)
+  // The canvas needs the font loaded before drawing
   try { await document.fonts.load(`${CONFIG.labelFontWeight} ${TEXT_PX}px ${CONFIG.labelFont}`); } catch { /* use fallback */ }
 
   const scene = new THREE.Scene();

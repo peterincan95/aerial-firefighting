@@ -10,6 +10,15 @@ export const COPY = {
   pauseLabel: 'Pause',
   speedLabel: 'Playback speed',
   timelineLabel: 'Playback time',
+  zoomToFireLabel: 'Zoom to fire',
+  followLabel: 'Follow',
+  // Aircraft list (labels from the AircraftListUI mockup)
+  aircraftListTitle: 'Aircraft',
+  aircraftType: 'Type:',
+  aircraftOperator: 'Owner:',
+  aircraftAltitude: 'alt:',
+  aircraftSpeed: 'speed:',
+  aircraftFlightTime: 'flight time:',
 };
 
 // Appearance panel labels (dev server only; not included in production builds)
