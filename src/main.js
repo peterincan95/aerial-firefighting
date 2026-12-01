@@ -12,6 +12,7 @@ import { createHeads } from './heads.js';
 import { createAirports } from './airports.js';
 import { createAirportLabels } from './labels.js';
 import { createDaylight } from './daylight.js';
+import { createPerimeters } from './perimeters.js';
 import { createTimeline } from './timeline.js';
 import { createCameraFx } from './fx.js';
 import { createCameraRig } from './camera.js';
@@ -24,7 +25,11 @@ loadingEl.querySelector('.loading-text').textContent = COPY.loading;
 
 async function init() {
   const json = (file) => fetch(CONFIG.dataPath + file).then((r) => r.json());
-  const [meta, airportList] = await Promise.all([json('meta.json'), json('airports.json')]);
+  const bin = (file) => fetch(CONFIG.dataPath + file).then((r) => r.arrayBuffer());
+  const [meta, airportList, perimeterInfo] = await Promise.all([
+    json('meta.json'), json('airports.json'), json('perimeters.json'),
+  ]);
+  const perimeterData = bin(perimeterInfo.file);
   const traces = new Float32Array(
     await fetch(CONFIG.dataPath + meta.flights.file).then((r) => r.arrayBuffer()),
   );
@@ -56,6 +61,8 @@ async function init() {
   // ---------- Content ----------
   const terrain = await createTerrain(meta.terrain);
   world.add(terrain.mesh);
+
+  const perimeters = createPerimeters(terrain, perimeterInfo, await perimeterData);
 
   const airports = createAirports(airportList, terrain);
   world.add(airports.points);
@@ -126,12 +133,21 @@ async function init() {
         { key: 'imageryBlendMode', label: P.imageryBlendMode,
           options: BLEND_MODES.map((m) => ({ value: m, label: P.blendModes[m] })),
           apply: () => terrain.refreshImagery() },
-        { key: 'imageryStrength', label: P.imageryStrength, min: 0, max: 1, step: 0.01, ...pct,
-          apply: () => terrain.refreshImagery() },
+        { key: 'imageryStrength', label: P.imageryStrength, min: 0, max: 1, step: 0.01, ...pct, apply: noop },
+        { key: 'imageryStrengthOverview', label: P.imageryStrengthOverview, min: 0, max: 1, step: 0.01, ...pct,
+          apply: noop },
         { key: 'imageryBrightness', label: P.imageryBrightness, min: 0, max: 3, step: 0.01, unit: '×',
           apply: () => terrain.refreshImagery() },
         { key: 'imagerySaturation', label: P.imagerySaturation, min: 0, max: 2, step: 0.01, unit: '×',
           apply: () => terrain.refreshImagery() },
+      ] },
+      { id: 'water', title: P.groupWater, controls: [
+        { key: 'waterColor', label: P.waterColor, color: true, apply: () => terrain.refreshWater() },
+        { key: 'waterImageryStrength', label: P.waterImageryStrength, min: 0, max: 1, step: 0.01, ...pct,
+          apply: () => terrain.refreshWater() },
+        { key: 'waterRoughness', label: P.waterRoughness, min: 0.05, max: 1, step: 0.01,
+          apply: () => terrain.refreshWater() },
+        { key: 'waterSheen', label: P.waterSheen, min: 0, max: 2, step: 0.01, apply: () => terrain.refreshWater() },
       ] },
       // sky / sun lights are set every frame by the time-of-day lighting, from these values
       { id: 'lighting', title: P.groupLighting, controls: [
@@ -158,6 +174,11 @@ async function init() {
         { key: 'headPointIntensity', label: P.headPointIntensity, min: 0, max: 4, step: 0.05,
           apply: () => heads.refresh() },
       ] },
+      { id: 'aircraftColours', title: P.groupAircraftColours,
+        controls: meta.roles.map((role, i) => ({
+          key: 'roleColors', index: i, label: role, color: true,
+          apply: () => { trails.refresh(); heads.refresh(); },
+        })) },
       { id: 'airports', title: P.groupAirports, controls: [
         { key: 'runwayOpacity', label: P.runwayOpacity, min: 0, max: 1, step: 0.01, ...pct, apply: () => airports.refresh() },
         { key: 'airportMarkerSize', label: P.airportMarkerSize, min: 4, max: 40, step: 1, unit: 'px',
@@ -169,6 +190,25 @@ async function init() {
         { key: 'labelOpacity', label: P.labelOpacity, min: 0, max: 1, step: 0.01, ...pct, apply: noop },
         { key: 'labelStandStart', label: P.labelStandStart, min: 0, max: 1, step: 0.05, ...pct, apply: noop },
         { key: 'labelStandEnd', label: P.labelStandEnd, min: 0, max: 1, step: 0.05, ...pct, apply: noop },
+      ] },
+      { id: 'perimeters', title: P.groupPerimeters, controls: [
+        { key: 'perimeterFillColor', label: P.perimeterFillColor, color: true, apply: () => perimeters.refresh() },
+        { key: 'perimeterFillOpacity', label: P.perimeterFillOpacity, min: 0, max: 1, step: 0.01, ...pct,
+          apply: () => perimeters.refresh() },
+        { key: 'perimeterStrokeColor', label: P.perimeterStrokeColor, color: true, apply: () => perimeters.refresh() },
+        { key: 'perimeterStrokeOpacity', label: P.perimeterStrokeOpacity, min: 0, max: 1, step: 0.01, ...pct,
+          apply: () => perimeters.refresh() },
+        { key: 'perimeterStrokeWidth', label: P.perimeterStrokeWidth, min: 0, max: 10, step: 0.25, unit: 'px',
+          apply: () => perimeters.refresh() },
+        { key: 'perimeterEmissive', label: P.perimeterEmissive, min: 0, max: 4, step: 0.05,
+          apply: () => perimeters.refresh() },
+        { key: 'perimeterBlendMode', label: P.perimeterBlendMode,
+          options: BLEND_MODES.map((m) => ({ value: m, label: P.blendModes[m] })),
+          apply: () => perimeters.refresh() },
+        { key: 'perimeterBlendTime', label: P.perimeterBlendTime, min: 0, max: 21600, step: 300, scale: 1 / 60,
+          unit: 'min', apply: noop },
+      ], readouts: [
+        { label: P.perimeterReadout, get: () => perimeters.describe(timeline.state.time) },
       ] },
       { id: 'tilt', title: P.groupTilt, controls: [
         { key: 'tiltMax', label: P.tiltMax, min: 0, max: 80, step: 1, unit: '°', apply: noop },
@@ -225,6 +265,7 @@ async function init() {
     terrain.setLodScale(h * pr, camera.fov);
     heads.setPixelRatio(pr);
     airports.setPixelRatio(pr);
+    perimeters.setPixelRatio(pr);
     labels.setViewportHeight(h * pr);
   }
   new ResizeObserver(resize).observe(canvas);
@@ -241,7 +282,9 @@ async function init() {
     const t = timeline.tick(dt);
     trails.setTime(t);
     heads.setTime(t);
+    perimeters.setTime(t);
     daylight.update(t);
+    terrain.update(rig.tiltAmount, sky);
     rig.update(dt);
     scene.fog.density = CONFIG.fogAmount / rig.distance;
     fx.update(dt, rig.tiltAmount, rig.distance, t);
@@ -258,7 +301,7 @@ async function init() {
 
   // Handy for tuning from the dev console (dev server only)
   if (import.meta.env.DEV) {
-    window.__viz = { scene, camera, rig, terrain, trails, heads, airports, labels, daylight, timeline, bloom, fx, meta, renderer, composer, world, CONFIG };
+    window.__viz = { scene, camera, rig, terrain, trails, heads, airports, labels, daylight, perimeters, timeline, bloom, fx, meta, renderer, composer, world, CONFIG };
   }
 }
 

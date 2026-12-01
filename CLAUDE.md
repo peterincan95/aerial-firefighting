@@ -33,5 +33,5 @@
 - `data/` source files are gitignored (except `scene_boundary.json`);
   `public/data/` is the committed output of the scripts in `scripts/`, run in
   order: `prep_terrain.py`, `prep_flights.py`, `prep_imagery.py`,
-  `prep_airports.py`.
+  `prep_airports.py`, `prep_perimeters.py`, `prep_water.py`.
 - `docs/build-guide.md` is the shared guide for apps like this one.

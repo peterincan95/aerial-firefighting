@@ -45,6 +45,14 @@ panel isn't included in production builds.
   scene at the playback time sets the sky and sun light brightness and colour
   (night, twilight, golden hour, day; stops in `config.js`) and the sun's
   direction. The baked AO doesn't change.
+- **Water**: a mask baked on the terrain map grid lets the shader give the
+  ocean its own colour and imagery strength, a smoother surface for sun glint,
+  and a Fresnel sheen that reflects the current sky light.
+- **Fire perimeters** (`src/perimeters.js`): each perimeter version is a
+  signed-distance field draped by the terrain shader. Around the time a new
+  version became current the fields blend, so the outline morphs into the
+  next one; fill and stroke have their own colour and opacity, a blend mode and
+  an optional glow.
 - **Trails** (`src/trails.js`) are one instanced draw call coloured by
   aircraft role. The shader hides future segments and fades by age, so
   scrubbing only changes a uniform.
@@ -64,6 +72,9 @@ Python (GDAL, numpy, scipy, pandas, pyproj, requests). Only
 - `lo_res_terrain/*.tif` and `hi_res_terrain/*.tif`: USGS 3DEP 1″ and 1/3″
   DEM tiles covering the boxes.
 - `aircraft_locations.json`: one GeoJSON point per position report.
+- `water_mask.json`: water polygons (Esri JSON, WGS84).
+- `fire_perimeter.geojson`: versions of the fire perimeter, each with the
+  time it became current (`GDB_FROM_DATE` / `GDB_TO_DATE`).
 - `airport_locations.json` and `runway_locations.json`: airport points
   (OurAirports) and FAA runway polygons.
 
@@ -76,3 +87,6 @@ Then run, in order:
    are cached in `scripts/.cache/`).
 4. `scripts/prep_airports.py`: the airports with aircraft on the ground during
    the time window, and their runways.
+5. `scripts/prep_perimeters.py`: a signed-distance field for each perimeter
+   version current during the time window.
+6. `scripts/prep_water.py`: a water mask for each terrain level.

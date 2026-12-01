@@ -12,13 +12,15 @@ import { CONFIG } from './config.js';
 
 async function loadLevel(level) {
   const loader = new THREE.TextureLoader();
-  const [buf, normalMap, aoMap, imagery] = await Promise.all([
+  const [buf, normalMap, aoMap, imagery, water] = await Promise.all([
     fetch(CONFIG.dataPath + level.file).then((r) => r.arrayBuffer()),
     loader.loadAsync(CONFIG.dataPath + level.normalMap),
     loader.loadAsync(CONFIG.dataPath + level.aoMap),
     level.imagery ? loader.loadAsync(CONFIG.dataPath + level.imagery.file) : null,
+    level.water ? loader.loadAsync(CONFIG.dataPath + level.water) : null,
   ]);
-  for (const t of [normalMap, aoMap]) {
+  for (const t of [normalMap, aoMap, water]) {
+    if (!t) continue;
     t.colorSpace = THREE.NoColorSpace;
     t.anisotropy = 8;
   }
@@ -29,7 +31,7 @@ async function loadLevel(level) {
   const raw = new Uint16Array(buf);
   const heights = new Float32Array(raw.length);
   for (let i = 0; i < raw.length; i++) heights[i] = raw[i] * level.scale + level.offset;
-  return { ...level, heights, normalMap, aoMap, imagery };
+  return { ...level, heights, normalMap, aoMap, imagery, water };
 }
 
 // Each level is split into tiles. A tile is a THREE.LOD with a mesh per sample step
@@ -207,21 +209,27 @@ const imageryShader = /* glsl */ `
     vec3 d = mix(((16.0 * b - 12.0) * b + 4.0) * b, sqrt(b), step(0.25, b));
     return mix(b - (1.0 - 2.0 * s) * b * (1.0 - b), b + (2.0 * s - 1.0) * (d - b), step(0.5, s));
   }
-  vec3 blendImagery(vec3 baseLinear, vec3 imgLinear) {
+  // Layer blend of s over b, both sRGB 0–1; mode indexes BLEND_MODES
+  vec3 blendFn(vec3 b, vec3 s, int mode) {
+    if (mode == 1) return b * s;
+    if (mode == 2) return 1.0 - (1.0 - b) * (1.0 - s);
+    if (mode == 3) return overlayFn(b, s);
+    if (mode == 4) return softLightFn(b, s);
+    if (mode == 5) return overlayFn(s, b);
+    if (mode == 6) return setLum(s, lum(b));
+    if (mode == 7) return setLum(b, lum(s));
+    return s;
+  }
+  // Blend a linear colour over a linear base with the given mode and opacity
+  vec3 blendLayer(vec3 baseLinear, vec3 colorLinear, int mode, float opacity) {
     vec3 b = clamp(toSrgb(baseLinear), 0.0, 1.0);
+    vec3 s = clamp(toSrgb(colorLinear), 0.0, 1.0);
+    return toLinear(mix(b, blendFn(b, s, mode), opacity));
+  }
+  vec3 blendImagery(vec3 baseLinear, vec3 imgLinear) {
     vec3 s = toSrgb(imgLinear);
     s = mix(vec3(lum(s)), s, uImagerySaturation) * uImageryBrightness;
-    s = clamp(s, 0.0, 1.0);
-    vec3 r;
-    if (uImageryMode == 1) r = b * s;
-    else if (uImageryMode == 2) r = 1.0 - (1.0 - b) * (1.0 - s);
-    else if (uImageryMode == 3) r = overlayFn(b, s);
-    else if (uImageryMode == 4) r = softLightFn(b, s);
-    else if (uImageryMode == 5) r = overlayFn(s, b);
-    else if (uImageryMode == 6) r = setLum(s, lum(b));
-    else if (uImageryMode == 7) r = setLum(b, lum(s));
-    else r = s;
-    return toLinear(mix(b, r, uImageryStrength));
+    return blendLayer(baseLinear, toLinear(clamp(s, 0.0, 1.0)), uImageryMode, uImageryStrength);
   }
 `;
 
@@ -264,6 +272,80 @@ const runwayShader = /* glsl */ `
   }
 `;
 
+// Fire perimeters: each version of the perimeter is a signed-distance field (metres to its edge,
+// negative inside) packed four to an RGBA texture over a box around the fire. The shader
+// blends the fields with per-version weights (set from the playback time by perimeters.js), so
+// one outline morphs into the next, then fills inside the zero line and strokes along it with
+// pixel-accurate widths at any zoom. Fill and stroke are blended into the terrain colour before
+// lighting with a selectable mode, and can also glow (emissive) so they read at night.
+export const MAX_FIRE_LAYERS = 2;
+const fireUniforms = {
+  uFire0: { value: null },
+  uFire1: { value: null },
+  uFireW0: { value: new THREE.Vector4() },
+  uFireW1: { value: new THREE.Vector4() },
+  uFireLayers: { value: 0 },
+  uFireBounds: { value: new THREE.Vector4() },   // xMin, zMin, 1 / xSize, 1 / zSize
+  uFireRange: { value: 1 },
+  uFireFill: { value: new THREE.Color() },
+  uFireFillOpacity: { value: 0 },
+  uFireStroke: { value: new THREE.Color() },
+  uFireStrokeOpacity: { value: 0 },
+  uFireStrokeWidth: { value: 1 },
+  uFireMode: { value: 0 },
+  uFireEmissive: { value: 0 },
+};
+
+const fireShader = /* glsl */ `
+  uniform sampler2D uFire0;
+  uniform sampler2D uFire1;
+  uniform vec4 uFireW0;
+  uniform vec4 uFireW1;
+  uniform int uFireLayers;
+  uniform vec4 uFireBounds;
+  uniform float uFireRange;
+  uniform vec3 uFireFill;
+  uniform float uFireFillOpacity;
+  uniform vec3 uFireStroke;
+  uniform float uFireStrokeOpacity;
+  uniform float uFireStrokeWidth;
+  uniform int uFireMode;
+  uniform float uFireEmissive;
+  // x: fill coverage, y: stroke coverage (0–1, before opacity)
+  vec2 fireCoverage() {
+    if (uFireLayers == 0) return vec2(0.0);
+    vec2 uv = (vWorldXZ - uFireBounds.xy) * uFireBounds.zw;
+    if (uv.x < 0.0 || uv.y < 0.0 || uv.x > 1.0 || uv.y > 1.0) return vec2(0.0);
+    float e = dot(texture2D(uFire0, uv), uFireW0);
+    if (uFireLayers > 1) e += dot(texture2D(uFire1, uv), uFireW1);
+    float d = (e - 0.5) * 2.0 * uFireRange;          // metres to the edge, negative inside
+    float px = max(length(fwidth(vWorldXZ)), 1e-3);  // metres per pixel here
+    float fill = clamp(0.5 - d / px, 0.0, 1.0);
+    float stroke = clamp(uFireStrokeWidth * 0.5 + 0.5 - abs(d) / px, 0.0, 1.0);
+    return vec2(fill, stroke);
+  }
+`;
+
+// Water (from the water mask, same uv as the AO map) gets its own colour, with the imagery
+// blended in at its own strength, a smoother surface so the sun glints off it, and a Fresnel
+// sheen: the sky's light reflected more strongly the flatter you look across the water.
+const waterUniforms = {
+  uWaterColor: { value: new THREE.Color(CONFIG.waterColor) },
+  uWaterImagery: { value: CONFIG.waterImageryStrength },
+  uWaterRoughness: { value: CONFIG.waterRoughness },
+  uWaterSheen: { value: CONFIG.waterSheen },
+  uSkyReflect: { value: new THREE.Color() },      // sky light colour × intensity, set each frame
+};
+
+const waterShader = /* glsl */ `
+  uniform sampler2D uWater;
+  uniform vec3 uWaterColor;
+  uniform float uWaterImagery;
+  uniform float uWaterRoughness;
+  uniform float uWaterSheen;
+  uniform vec3 uSkyReflect;
+`;
+
 function buildMaterial(lv) {
   // Object-space normal map: lighting comes entirely from the baked normals, so the mesh
   // needs no normal attribute of its own
@@ -277,20 +359,37 @@ function buildMaterial(lv) {
     aoMapIntensity: CONFIG.aoIntensity,
   });
   const imagery = !!lv.imagery;
+  const water = !!lv.water;
   mat.onBeforeCompile = (shader) => {
-    Object.assign(shader.uniforms, imageryUniforms, runwayUniforms, { uImagery: { value: lv.imagery } });
+    Object.assign(shader.uniforms, imageryUniforms, runwayUniforms, fireUniforms, waterUniforms,
+      { uImagery: { value: lv.imagery }, uWater: { value: lv.water } });
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec2 vWorldXZ;')
       .replace('#include <begin_vertex>', `#include <begin_vertex>
         vWorldXZ = (modelMatrix * vec4(transformed, 1.0)).xz;`);
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', `#include <common>\n${imageryShader}\n${runwayShader}`)
-      // vAoMapUv is the terrain uv (the AO map covers the level exactly like the imagery)
+      .replace('#include <common>', `#include <common>\n${imageryShader}\n${waterShader}\n${runwayShader}\n${fireShader}`)
+      // vAoMapUv is the terrain uv (the AO / water maps cover the level exactly like the imagery)
       .replace('#include <color_fragment>', `#include <color_fragment>
-        ${imagery ? 'diffuseColor.rgb = blendImagery(diffuseColor.rgb, texture2D(uImagery, vAoMapUv).rgb);' : ''}
-        diffuseColor.rgb = mix(diffuseColor.rgb, uRunwayColor, runwayCoverage());`);
+        vec3 img = ${imagery ? 'texture2D(uImagery, vAoMapUv).rgb' : 'diffuseColor.rgb'};
+        float water = ${water ? 'texture2D(uWater, vAoMapUv).r' : '0.0'};
+        vec3 land = ${imagery ? 'blendImagery(diffuseColor.rgb, img)' : 'diffuseColor.rgb'};
+        vec3 sea = blendLayer(uWaterColor, img, 0, uWaterImagery);
+        diffuseColor.rgb = mix(land, sea, water);
+        vec2 fire = fireCoverage() * vec2(uFireFillOpacity, uFireStrokeOpacity);
+        diffuseColor.rgb = blendLayer(diffuseColor.rgb, uFireFill, uFireMode, fire.x);
+        diffuseColor.rgb = blendLayer(diffuseColor.rgb, uFireStroke, uFireMode, fire.y);
+        diffuseColor.rgb = mix(diffuseColor.rgb, uRunwayColor, runwayCoverage());`)
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+        totalEmissiveRadiance += mix(uFireFill * fire.x, uFireStroke, fire.y) * uFireEmissive;
+        // Fresnel sky sheen on the water (Schlick, F0 of water ≈ 0.02)
+        float nDotV = clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0);
+        float fresnel = 0.02 + 0.98 * pow(1.0 - nDotV, 5.0);
+        totalEmissiveRadiance += uSkyReflect * fresnel * uWaterSheen * water;`)
+      .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+        roughnessFactor = mix(roughnessFactor, uWaterRoughness, water);`);
   };
-  mat.customProgramCacheKey = () => `terrain-${imagery}`;
+  mat.customProgramCacheKey = () => `terrain-${imagery}-${water}`;
   return mat;
 }
 
@@ -383,8 +482,20 @@ export async function createTerrain(terrainMeta) {
     tiles,
     setLodScale,
     // Imagery look settings read from CONFIG (for the dev panel)
+    // Per frame: the imagery blend eases from imageryStrength (fully tilted, close up) to
+    // imageryStrengthOverview (top-down), and the water reflects the current sky light
+    update(tilt, skyLight) {
+      imageryUniforms.uImageryStrength.value =
+        CONFIG.imageryStrengthOverview + (CONFIG.imageryStrength - CONFIG.imageryStrengthOverview) * tilt;
+      waterUniforms.uSkyReflect.value.copy(skyLight.color).multiplyScalar(skyLight.intensity);
+    },
+    refreshWater() {
+      waterUniforms.uWaterColor.value.set(CONFIG.waterColor);
+      waterUniforms.uWaterImagery.value = CONFIG.waterImageryStrength;
+      waterUniforms.uWaterRoughness.value = CONFIG.waterRoughness;
+      waterUniforms.uWaterSheen.value = CONFIG.waterSheen;
+    },
     refreshImagery() {
-      imageryUniforms.uImageryStrength.value = CONFIG.imageryStrength;
       imageryUniforms.uImageryMode.value = Math.max(0, BLEND_MODES.indexOf(CONFIG.imageryBlendMode));
       imageryUniforms.uImageryBrightness.value = CONFIG.imageryBrightness;
       imageryUniforms.uImagerySaturation.value = CONFIG.imagerySaturation;
@@ -400,6 +511,8 @@ export async function createTerrain(terrainMeta) {
       }
       runwayUniforms.uRunwayCount.value = n;
     },
+    // Uniforms the fire perimeter module drives (textures, weights, look)
+    fireUniforms,
     refreshRunways() {
       runwayUniforms.uRunwayColor.value.set(CONFIG.runwayColor);
       runwayUniforms.uRunwayOpacity.value = CONFIG.runwayOpacity;
