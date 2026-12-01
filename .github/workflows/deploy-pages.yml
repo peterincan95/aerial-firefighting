@@ -17,12 +17,12 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# Build and deploy are separate jobs (GitHub's own Pages starter layout): deploying in the
+# same job as the upload sometimes ran before the artifact was listed and failed with
+# "No artifacts named github-pages were found".
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -41,5 +41,12 @@ jobs:
         with:
           path: dist
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
