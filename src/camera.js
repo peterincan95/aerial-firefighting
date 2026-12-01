@@ -123,7 +123,7 @@ export function createCameraRig(camera, domElement, terrain, startTarget) {
   controls.target.copy(start);
   const d0 = CONFIG.startZoomDistance;
   const phi0 = THREE.MathUtils.degToRad(CONFIG.tiltMax) * tiltAmountFor(d0);
-  const az0 = THREE.MathUtils.degToRad(CONFIG.startAzimuth);
+  const az0 = 0;                                   // north-up
   camera.position.copy(start).add(new THREE.Vector3().setFromSphericalCoords(d0, phi0, az0));
   applyTilt();
   controls.update();
@@ -178,7 +178,6 @@ export function createCameraRig(camera, domElement, terrain, startTarget) {
     controls,
     update,
     setDistance(d) { placeCamera(d, controls.getAzimuthalAngle()); },
-    setAzimuth(deg) { placeCamera(controls.getDistance(), THREE.MathUtils.degToRad(deg)); },
     get tiltAmount() { return tiltAmountFor(controls.getDistance()); },
     get distance() { return controls.getDistance(); },
     get azimuth() { return controls.getAzimuthalAngle(); },
