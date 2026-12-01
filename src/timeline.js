@@ -9,18 +9,23 @@ export function createTimeline(root, { duration, startTime }) {
   const start = new Date(startTime);
   // Wall-clock time where the fire was, whatever the viewer's time zone
   const fmt = new Intl.DateTimeFormat(CONFIG.locale, {
-    timeZone: CONFIG.timeZone, month: 'short', day: 'numeric',
-    hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+    timeZone: CONFIG.timeZone, year: 'numeric', month: 'short', day: 'numeric',
+    hour: 'numeric', minute: '2-digit', hour12: true,
   });
-  const clock = (t) => fmt.format(new Date(start.getTime() + t * 1000));
+  const parts = (t) => Object.fromEntries(
+    fmt.formatToParts(new Date(start.getTime() + t * 1000)).map((p) => [p.type, p.value]));
+  // "7:30AM" and "Jan 9 2025, 7:30AM"
+  const clock = (t) => { const p = parts(t); return `${p.hour}:${p.minute}${p.dayPeriod}`; };
+  const stamp = (t) => { const p = parts(t); return `${p.month} ${p.day} ${p.year}, ${clock(t)}`; };
 
   root.innerHTML = `
     <button class="tl-btn tl-play" type="button"></button>
-    <span class="tl-time tl-now"></span>
+    <span class="tl-time tl-start">${stamp(0)}</span>
     <div class="tl-track">
       <input class="tl-range" type="range" min="0" max="${duration}" step="any" value="0">
+      <output class="tl-now" aria-hidden="true"></output>
     </div>
-    <span class="tl-time tl-end">${clock(duration)}</span>
+    <span class="tl-time tl-end">${stamp(duration)}</span>
     <button class="tl-btn tl-speed" type="button"></button>
   `;
 
@@ -44,8 +49,9 @@ export function createTimeline(root, { duration, startTime }) {
   function renderSpeed() { speedBtn.textContent = `${state.speed}×`; }
   function renderTime() {
     range.value = state.time;
-    range.style.setProperty('--progress', `${(state.time / duration) * 100}%`);
+    root.style.setProperty('--progress', state.time / duration);
     nowLabel.textContent = clock(state.time);
+    range.setAttribute('aria-valuetext', stamp(state.time));
   }
 
   function setTime(t) {

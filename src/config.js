@@ -37,7 +37,7 @@ export const CONFIG = {
   airportMarkerSize: 14,       // px
   airportMarkerOpacity: 0.8,
   // Airport labels: upright billboards when tilted, lying on the ground in the overview
-  labelFont: "Futura, 'Futura PT', Jost, sans-serif",   // Jost is bundled as the free fallback
+  labelFont: "Roboto, sans-serif",   // bundled (@fontsource/roboto), like the rest of the UI
   labelFontWeight: 500,
   labelSize: 16,               // px — font size
   labelGap: 4,                 // px between the marker and the text
@@ -120,6 +120,10 @@ export const CONFIG = {
   maxZoomDistance: 280000,
   startZoomDistance: 253000,
   startTarget: { x: 19100, z: 92250 },   // world m — ground point at the centre of the opening view
+  fireViewTarget: { x: 4000, z: 101500 },  // world m — centre of the "zoom to fire" view
+  fireViewDistance: 45000,     // m — zoom distance of the "zoom to fire" view
+  followDistance: 8000,        // m — zoom distance when the camera starts following an aircraft
+  cameraFlyTime: 2.5,          // s — length of camera moves to the fire / to a followed aircraft
   nearPlaneFactor: 0.005,      // near plane = zoom distance × this
   farPlaneFactor: 30,          // far plane = zoom distance × this
 

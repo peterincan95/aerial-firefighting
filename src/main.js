@@ -14,8 +14,12 @@ import { createAirportLabels } from './labels.js';
 import { createDaylight } from './daylight.js';
 import { createPerimeters } from './perimeters.js';
 import { createTimeline } from './timeline.js';
+import { createAircraftList } from './aircraftList.js';
 import { createCameraFx } from './fx.js';
 import { createCameraRig } from './camera.js';
+import '@fontsource/roboto/400.css';
+import '@fontsource/roboto/500.css';
+import '@fontsource/roboto/700.css';
 import './style.css';
 
 document.title = COPY.pageTitle;
@@ -108,6 +112,27 @@ async function init() {
     startTime: meta.startTime,
   });
 
+  // ---------- Aircraft list, follow camera, zoom to fire ----------
+  const followPos = new THREE.Vector3();
+  const aircraftList = createAircraftList(document.getElementById('aircraft'), {
+    traces,
+    tracks: meta.tracks,
+    onPin(callsign) {
+      if (!callsign) { rig.stopFollowing(); return; }
+      rig.follow((out) => {
+        aircraftList.positionOf(callsign, timeline.state.time, followPos);
+        return out.set(followPos.x, followPos.y * world.scale.y, followPos.z);
+      }, CONFIG.followDistance, () => aircraftList.unpin());
+    },
+  });
+  const fireBtn = document.getElementById('fire-btn');
+  fireBtn.setAttribute('aria-label', COPY.zoomToFireLabel);
+  fireBtn.title = COPY.zoomToFireLabel;
+  fireBtn.addEventListener('click', () => {
+    aircraftList.unpin();
+    rig.flyTo(CONFIG.fireViewTarget.x, CONFIG.fireViewTarget.z, CONFIG.fireViewDistance);
+  });
+
   let frameMs = 0;                     // smoothed frame time, for the dev readout
 
   // ---------- Appearance panel (dev server only; stripped from production builds) ----------
@@ -177,7 +202,7 @@ async function init() {
       { id: 'aircraftColours', title: P.groupAircraftColours,
         controls: meta.roles.map((role, i) => ({
           key: 'roleColors', index: i, label: role, color: true,
-          apply: () => { trails.refresh(); heads.refresh(); },
+          apply: () => { trails.refresh(); heads.refresh(); aircraftList.refreshColours(); },
         })) },
       { id: 'airports', title: P.groupAirports, controls: [
         { key: 'runwayOpacity', label: P.runwayOpacity, min: 0, max: 1, step: 0.01, ...pct, apply: () => airports.refresh() },
@@ -283,6 +308,7 @@ async function init() {
     trails.setTime(t);
     heads.setTime(t);
     perimeters.setTime(t);
+    aircraftList.update(t);
     daylight.update(t);
     terrain.update(rig.tiltAmount, sky);
     rig.update(dt);
@@ -301,7 +327,7 @@ async function init() {
 
   // Handy for tuning from the dev console (dev server only)
   if (import.meta.env.DEV) {
-    window.__viz = { scene, camera, rig, terrain, trails, heads, airports, labels, daylight, perimeters, timeline, bloom, fx, meta, renderer, composer, world, CONFIG };
+    window.__viz = { scene, camera, rig, terrain, trails, heads, airports, labels, daylight, perimeters, timeline, aircraftList, bloom, fx, meta, renderer, composer, world, CONFIG };
   }
 }
 
