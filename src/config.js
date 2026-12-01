@@ -14,10 +14,17 @@ export const CONFIG = {
   terrainTiles: { wide: 12, narrow: 8 },
 
   // Sentinel-2 imagery, blended into the terrain colour (before lighting)
-  imageryStrength: 0.47,       // 0 = plain terrain colour, 1 = full blend
+  imageryStrength: 0.47,       // 0 = plain terrain colour, 1 = full blend (close up, fully tilted)
+  imageryStrengthOverview: 0.04,  // blend strength in the top-down overview; eased with tilt
   imageryBlendMode: 'softLight',  // normal, multiply, screen, overlay, softLight, hardLight, color, luminosity
   imageryBrightness: 1.35,        // multiplier on the imagery before blending
   imagerySaturation: 1.17,      // 0 = greyscale imagery, 1 = original colour
+
+  // Water (from the water mask): own colour, imagery influence, sun glint and sky sheen
+  waterColor: '#14334d',
+  waterImageryStrength: 0,  // how much of the imagery shows through on the water
+  waterRoughness: 0.31,        // lower = tighter, brighter sun glint
+  waterSheen: 0.41,             // strength of the sky reflected at grazing angles
   // each level is split into N × N LOD tiles
   terrainLodSteps: [1, 2, 4],  // mesh resolutions per tile: every Nth height sample
   terrainLodError: 1.5,        // px — max on-screen height error before a finer mesh is used
@@ -41,6 +48,16 @@ export const CONFIG = {
   labelStandStart: 0.35,       // tilt amount (0–1) where labels start to stand up…
   labelStandEnd: 0.8,          // …and where they're fully upright
 
+  // Fire perimeters, draped on the terrain and morphing from one mapped version to the next
+  perimeterFillColor: '#6e1111',
+  perimeterFillOpacity: 1,
+  perimeterStrokeColor: '#fe8181',
+  perimeterStrokeOpacity: 0,
+  perimeterStrokeWidth: 0,       // px
+  perimeterEmissive: 0.5,        // glow of fill and stroke, independent of lighting
+  perimeterBlendMode: 'screen',  // how fill and stroke blend with the terrain (see imageryBlendMode)
+  perimeterBlendTime: 19500,      // s — crossfade between versions, centred on each version's time
+
   // Lighting
   skyColor: '#c4d3e0',
   groundColor: '#2a3036',
@@ -48,14 +65,14 @@ export const CONFIG = {
   sunColor: '#e6eef5',
   sunIntensity: 0.65,          // weak key light so relief stays readable
   aoIntensity: 1.35,              // strength of the baked sky-view occlusion
-  exposure: 1.35,
+  exposure: 1.4,
 
   // Time of day: light follows the real sun over the scene at the playback time
   sceneLatitude: 34.07,        // fire area, for the sun position
   sceneLongitude: -118.54,
   daylightStrength: 1,         // 0 = always the daytime look, 1 = full day/night cycle
   sunFollowsTime: true,        // sun light comes from the real sun azimuth
-  sunMinElevation: 15,         // degrees — the light's direction never goes lower than this
+  sunMinElevation: 20,         // degrees — the light's direction never goes lower than this
   // Look by sun elevation (degrees). Intensities multiply skyIntensity / sunIntensity; tints
   // multiply skyColor / sunColor. Interpolated smoothly between stops.
   daylightStops: [
@@ -69,7 +86,7 @@ export const CONFIG = {
 
   // Trails. Colours by role, in the order of meta.roles (placeholders until roles are settled):
   // Helicopter, Large Air Tanker, Mapping, Super Scooper, Tactical, Tanker, Very Large Air Tanker
-  roleColors: ['#8fd3ff', '#ff4a3d', '#7dff8a', '#ffe14a', '#d79bff', '#ff4a3d', '#ff4a3d'],
+  roleColors: ['#4dbbff', '#ff4a3d', '#7dff8a', '#ffe74d', '#d79bff', '#ff4a3d', '#ff4a3d'],
   headColor: '#ffffff',
   trailWidth: 3.5,             // px
   headWidthBoost: 1.2,         // extra width at the head (multiplier)
@@ -100,7 +117,7 @@ export const CONFIG = {
   northLockTilt: 0.35,         // below this tilt amount (0–1) rotation is off and the view turns north
   northReorientTime: 1.5,        // s — time to swing back to north-up
   minZoomDistance: 1500,       // m from the ground point at screen centre
-  maxZoomDistance: 600000,
+  maxZoomDistance: 280000,
   startZoomDistance: 253000,
   startTarget: { x: 19100, z: 92250 },   // world m — ground point at the centre of the opening view
   nearPlaneFactor: 0.005,      // near plane = zoom distance × this

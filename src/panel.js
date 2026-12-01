@@ -11,6 +11,8 @@ import { PANEL_COPY } from './strings.js';
 //             min/max/step are in CONFIG units; the readout shows value × scale (default 1)
 //             followed by unit, e.g. metres shown as km with scale 0.001, unit 'km'
 //   dropdown  { key, label, options: [{ value, label }], apply(value) }
+//   colour    { key, label, color: true, apply(value), index? }  — value is a '#rrggbb' string;
+//             with index, the control edits CONFIG[key][index] (copied as one array)
 // readouts:   { label, get() -> string }, refreshed a few times a second while open
 const STORE_KEY = 'aerial-firefighting:panel-open';
 
@@ -76,7 +78,7 @@ export function createPanel(root, groups) {
 
     for (const c of g.controls || []) {
       allControls.push(c);
-      groupBody.appendChild(c.options ? dropdown(c) : slider(c));
+      groupBody.appendChild(c.options ? dropdown(c) : c.color ? colour(c) : slider(c));
     }
     for (const r of g.readouts || []) {
       const row = document.createElement('div');
@@ -104,10 +106,15 @@ export function createPanel(root, groups) {
 
   let resetTimer;
   copyBtn.addEventListener('click', async () => {
+    const seen = new Set();
     const text = allControls
-      .map((c) => (c.options
-        ? `  ${c.key}: '${CONFIG[c.key]}',`
-        : `  ${c.key}: ${+CONFIG[c.key].toFixed(decimals(c.step))},`))
+      .filter((c) => !seen.has(c.key) && seen.add(c.key))
+      .map((c) => {
+        const v = CONFIG[c.key];
+        if (Array.isArray(v)) return `  ${c.key}: [${v.map((x) => `'${x}'`).join(', ')}],`;
+        if (c.options || c.color) return `  ${c.key}: '${v}',`;
+        return `  ${c.key}: ${+v.toFixed(decimals(c.step))},`;
+      })
       .join('\n');
     try {
       await navigator.clipboard.writeText(text);
@@ -137,6 +144,31 @@ function dropdown(c) {
     c.apply(select.value);
   });
   c.apply(CONFIG[c.key]);
+  return row;
+}
+
+function colour(c) {
+  const id = `ctl-${c.key}${c.index ?? ''}`;
+  const get = () => (c.index === undefined ? CONFIG[c.key] : CONFIG[c.key][c.index]);
+  const put = (v) => { if (c.index === undefined) CONFIG[c.key] = v; else CONFIG[c.key][c.index] = v; };
+  const row = document.createElement('div');
+  row.className = 'panel-row panel-colour';
+  row.innerHTML = `
+    <div class="panel-row-head">
+      <label for="${id}">${c.label}</label>
+      <span class="panel-colour-pick"><output for="${id}"></output><input id="${id}" type="color"></span>
+    </div>
+  `;
+  const input = row.querySelector('input');
+  const out = row.querySelector('output');
+  const set = (v) => {
+    put(v);
+    out.textContent = v;
+    c.apply(v);
+  };
+  input.value = get();
+  set(get());
+  input.addEventListener('input', () => set(input.value));
   return row;
 }
 

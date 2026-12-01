@@ -155,7 +155,8 @@
      "S2A_MSIL2A_20241220T182801_R127_T11SNV_20241220T213850",
      "S2B_MSIL2A_20241215T182659_R127_T11SNV_20241215T221457"
     ]
-   }
+   },
+   "water": "water_wide.png"
   },
   "narrow": {
    "file": "terrain_narrow.bin",
@@ -196,7 +197,8 @@
      "S2A_MSIL2A_20250102T183751_R027_T11SLU_20250102T221646",
      "S2A_MSIL2A_20250105T184751_R070_T11SLU_20250105T221248"
     ]
-   }
+   },
+   "water": "water_narrow.png"
   }
  },
  "flights": {

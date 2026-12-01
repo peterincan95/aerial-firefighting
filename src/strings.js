@@ -26,7 +26,8 @@ export const PANEL_COPY = {
 
   groupImagery: 'Satellite imagery',
   imageryBlendMode: 'Blend mode',
-  imageryStrength: 'Blend strength',
+  imageryStrength: 'Blend strength (close up)',
+  imageryStrengthOverview: 'Blend strength (overview)',
   imageryBrightness: 'Brightness',
   imagerySaturation: 'Saturation',
   blendModes: {
@@ -39,6 +40,14 @@ export const PANEL_COPY = {
     color: 'Color',
     luminosity: 'Luminosity',
   },
+
+  groupWater: 'Water',
+  waterColor: 'Colour',
+  waterImageryStrength: 'Imagery on water',
+  waterRoughness: 'Surface roughness',
+  waterSheen: 'Sky sheen',
+
+  groupAircraftColours: 'Aircraft colours',
 
   groupLighting: 'Lighting & atmosphere',
   exposure: 'Exposure',
@@ -67,6 +76,17 @@ export const PANEL_COPY = {
   labelOpacity: 'Label opacity',
   labelStandStart: 'Labels start standing at tilt',
   labelStandEnd: 'Labels upright at tilt',
+
+  groupPerimeters: 'Fire perimeters',
+  perimeterFillColor: 'Fill colour',
+  perimeterFillOpacity: 'Fill opacity',
+  perimeterStrokeColor: 'Stroke colour',
+  perimeterStrokeOpacity: 'Stroke opacity',
+  perimeterStrokeWidth: 'Stroke width',
+  perimeterEmissive: 'Glow',
+  perimeterBlendMode: 'Blend mode',
+  perimeterBlendTime: 'Change-over time',
+  perimeterReadout: 'Showing',
 
   groupTilt: 'Camera tilt & heading',
   tiltMax: 'Max tilt',
