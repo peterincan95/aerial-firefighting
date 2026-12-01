@@ -5,7 +5,9 @@ const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v1
 const ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
 
 // Playback state + the scrubber bar along the bottom of the screen.
-export function createTimeline(root, { duration, startTime }) {
+// onSeek(t) runs when the user moves the playhead (scrub, arrow keys, replay from the end),
+// not as playback advances.
+export function createTimeline(root, { duration, startTime, onSeek }) {
   const start = new Date(startTime);
   // Wall-clock time where the fire was, whatever the viewer's time zone
   const fmt = new Intl.DateTimeFormat(CONFIG.locale, {
@@ -58,8 +60,12 @@ export function createTimeline(root, { duration, startTime }) {
     state.time = Math.min(Math.max(t, 0), duration);
     renderTime();
   }
+  function seek(t) {
+    setTime(t);
+    onSeek?.(state.time);
+  }
   function setPlaying(p) {
-    if (p && state.time >= duration) setTime(0);
+    if (p && state.time >= duration) seek(0);
     state.playing = p;
     renderPlay();
   }
@@ -70,7 +76,7 @@ export function createTimeline(root, { duration, startTime }) {
     state.speed = CONFIG.speeds[(i + 1) % CONFIG.speeds.length];
     renderSpeed();
   });
-  range.addEventListener('input', () => setTime(parseFloat(range.value)));
+  range.addEventListener('input', () => seek(parseFloat(range.value)));
 
   window.addEventListener('keydown', (e) => {
     if (e.target instanceof HTMLInputElement && e.target !== range) return;
@@ -78,9 +84,9 @@ export function createTimeline(root, { duration, startTime }) {
       e.preventDefault();
       setPlaying(!state.playing);
     } else if (e.code === 'ArrowLeft' && e.target !== range) {
-      setTime(state.time - CONFIG.keyboardStep);
+      seek(state.time - CONFIG.keyboardStep);
     } else if (e.code === 'ArrowRight' && e.target !== range) {
-      setTime(state.time + CONFIG.keyboardStep);
+      seek(state.time + CONFIG.keyboardStep);
     }
   });
 

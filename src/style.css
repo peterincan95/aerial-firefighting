@@ -112,10 +112,11 @@ html, body {
 
 /* ---------- Aircraft list ---------- */
 #aircraft {
+  --ac-tint: 38%;               /* role colour strength in row headings and legend dots */
   position: fixed;
   top: var(--gutter);
   left: var(--gutter);
-  width: 230px;
+  width: 270px;
   max-height: calc(100% - 2 * var(--gutter) - var(--timeline-h) - 12px);
   display: flex;
   flex-direction: column;
@@ -124,10 +125,31 @@ html, body {
 }
 .ac-title {
   margin: 0;
-  padding: 12px 14px 10px;
+  padding: 12px 14px 4px;
   font-size: 24px;
   font-weight: 700;
   letter-spacing: 0.01em;
+}
+/* Legend: one dot per role colour, tinted exactly like the row headings */
+.ac-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 4px 14px 12px;
+  list-style: none;
+  font-size: 13px;
+  line-height: 1.4;
+  color: rgba(230, 236, 240, 0.9);
+}
+.ac-legend li { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.ac-swatch {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--role) var(--ac-tint), transparent);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
 }
 .ac-rows {
   margin: 0;
@@ -141,7 +163,7 @@ html, body {
 .ac-row {
   --role: #888;
   border-top: 1px solid rgba(255, 255, 255, 0.16);
-  background: color-mix(in srgb, var(--role) 38%, transparent);
+  background: color-mix(in srgb, var(--role) var(--ac-tint), transparent);
 }
 /* Rows slide open as aircraft join the list and slide shut as they leave */
 .ac-row.ac-enter, .ac-row.ac-leave { overflow: hidden; }
@@ -329,7 +351,7 @@ html, body {
 }
 @media (max-width: 560px) {
   #timeline { gap: 6px; padding: 0 6px; }
-  #aircraft { width: 190px; }
+  #aircraft { width: 220px; }
 }
 
 /* ---------- Appearance panel ---------- */

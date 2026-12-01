@@ -23,7 +23,7 @@ function formatDuration(s) {
   return h ? `${h}h${m}m` : `${m}m${sec}s`;
 }
 
-export function createAircraftList(root, { traces, tracks, onPin }) {
+export function createAircraftList(root, { traces, tracks, roles, onPin }) {
   // Group tracks (sorties) by callsign, keeping each track's index into `tracks`
   const byCallsign = new Map();
   tracks.forEach((tr, i) => {
@@ -89,9 +89,28 @@ export function createAircraftList(root, { traces, tracks, onPin }) {
   // ---------- DOM ----------
   root.innerHTML = `
     <h2 class="ac-title" id="ac-title">${escapeHtml(COPY.aircraftListTitle)}</h2>
+    <ul class="ac-legend"></ul>
     <ul class="ac-rows" aria-labelledby="ac-title"></ul>
   `;
   const list = root.querySelector('.ac-rows');
+  const legend = root.querySelector('.ac-legend');
+
+  // Legend of every role, whatever is flying. Roles that share a colour share an entry,
+  // named by the shortest of them (e.g. the tanker classes all read as "Tanker").
+  function renderLegend() {
+    const byColour = new Map();
+    roles.forEach((name, i) => {
+      const colour = (CONFIG.roleColors[i] ?? '#888').toLowerCase();
+      if (!byColour.has(colour)) byColour.set(colour, []);
+      byColour.get(colour).push(name);
+    });
+    legend.innerHTML = [...byColour].map(([colour, names]) => {
+      const label = names.reduce((a, b) => (b.length < a.length ? b : a));
+      const title = names.length > 1 ? ` title="${escapeHtml(names.join(', '))}"` : '';
+      return `<li style="--role:${colour}"${title}><span class="ac-swatch" aria-hidden="true"></span>${escapeHtml(label)}</li>`;
+    }).join('');
+  }
+  renderLegend();
   const rows = new Map();          // callsign -> { li, details, values }
   let expanded = null;             // callsign
   let pinned = null;               // callsign
@@ -188,7 +207,7 @@ export function createAircraftList(root, { traces, tracks, onPin }) {
     const active = [];
     for (const a of aircraft) {
       const tr = activeTrack(a, time);
-      if (tr || a.callsign === pinned) active.push({ a, since: tr ? tr.tStart : -Infinity });
+      if (tr) active.push({ a, since: tr.tStart });
     }
     active.sort((p, q) => p.since - q.since || p.a.callsign.localeCompare(q.a.callsign));
     const keep = new Set(active.map((p) => p.a.callsign));
@@ -221,11 +240,19 @@ export function createAircraftList(root, { traces, tracks, onPin }) {
       const now = performance.now();
       if (!force && now - last < REFRESH_MS) return;
       last = now;
+      // A pinned aircraft is let go once it isn't flying: it landed, or the playhead jumped
+      // outside its flight
+      if (pinned) {
+        const a = aircraft.find((x) => x.callsign === pinned);
+        if (a && !activeTrack(a, t)) setPinned(null);
+      }
       refreshRows();
       refreshValues();
     },
-    refreshColours() { for (const row of rows.values()) applyColour(row); },
+    refreshColours() { for (const row of rows.values()) applyColour(row); renderLegend(); },
     unpin() { if (pinned) setPinned(null); },
+    // After a jump in time, update straight away (unpinning if need be) rather than on the next tick
+    seek(t) { this.update(t, true); },
     // World position of an aircraft at time t (y in metres, before exaggeration)
     positionOf(callsign, t, out) {
       const a = aircraft.find((x) => x.callsign === callsign);

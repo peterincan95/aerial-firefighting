@@ -110,6 +110,7 @@ async function init() {
   const timeline = createTimeline(document.getElementById('timeline'), {
     duration: meta.duration,
     startTime: meta.startTime,
+    onSeek: (t) => aircraftList.seek(t),   // user input only, so the list exists by then
   });
 
   // ---------- Aircraft list, follow camera, zoom to fire ----------
@@ -117,6 +118,7 @@ async function init() {
   const aircraftList = createAircraftList(document.getElementById('aircraft'), {
     traces,
     tracks: meta.tracks,
+    roles: meta.roles,
     onPin(callsign) {
       if (!callsign) { rig.stopFollowing(); return; }
       rig.follow((out) => {
