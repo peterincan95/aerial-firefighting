@@ -26,10 +26,12 @@ panel isn't included in production builds.
 - **Left-drag / one finger:** pan.
 - **Right-drag / two fingers:** orbit around the centre of the view. Only when
   zoomed in; the overview always turns back to north-up.
-- **Timeline:** play/pause, scrub, playback speed. Space plays/pauses, arrow
+- **Timeline:** starts playing on load (`autoplay`); play/pause, scrub, playback speed. Space plays/pauses, arrow
   keys step 10 min.
 - **Aircraft list:** the aircraft in the air at the current time. Expand a row
   for details; its pin has the camera follow that aircraft until it lands.
+- **Aircraft in the scene:** hovering one rings it in white; a click opens its
+  details in the list, a double-click pins it (camera follows).
 - **Fire button (top right):** zooms to the fire.
 
 ## How it works

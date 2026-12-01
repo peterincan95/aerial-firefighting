@@ -77,6 +77,9 @@ export const PANEL_COPY = {
   trailFloor: 'Faded trail brightness',
   headPointSize: 'Aircraft dot size',
   headPointIntensity: 'Aircraft dot brightness',
+  hoverRadius: 'Hover reach',
+  hoverRingSize: 'Hover ring size',
+  hoverRingWidth: 'Hover ring width',
 
   groupAirports: 'Airports',
   runwayOpacity: 'Runway opacity',

@@ -101,6 +101,11 @@ export const CONFIG = {
   headAttenDistance: 40000,    // m — heads are headPointSize px at this view depth
   headLinger: 120,             // s — head fades out this long after a track's last fix
 
+  // Hovering an aircraft: white ring around it; click opens its details, double-click follows it
+  hoverRadius: 16,             // px — how close the pointer has to be to an aircraft
+  hoverRingSize: 26,           // px — ring diameter
+  hoverRingWidth: 2,           // px — ring line width
+
   // Bloom
   bloomStrength: 0.15,
   bloomRadius: 0.25,
@@ -138,6 +143,7 @@ export const CONFIG = {
   motionBlurMax: 0.06,         // cap on blur length, fraction of screen
 
   // Playback (data spans 16.5 h, 07:30 Jan 9 – 00:00 Jan 10 Pacific)
+  autoplay: true,              // start playing as soon as the app has loaded
   speeds: [60, 300, 900, 1800, 3600],
   defaultSpeed: 300,
   keyboardStep: 600,           // s per arrow-key press
