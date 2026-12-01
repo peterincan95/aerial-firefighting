@@ -121,6 +121,8 @@ export function createHeads(traces, tracks) {
   return {
     points,
     setTime,
+    positions,                   // per track, world units inside `world` (read by the hover picker)
+    alphas,                      // per track, 0 = not showing
     setPixelRatio(pr) { uniforms.uPixelRatio.value = pr; },
     refresh() {
       uniforms.uSize.value = CONFIG.headPointSize;

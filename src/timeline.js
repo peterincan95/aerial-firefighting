@@ -114,6 +114,7 @@ export function createTimeline(root, { duration, startTime, onSeek }) {
 
   return {
     state,
+    setPlaying,
     // Advance by wall-clock seconds; returns current data time
     tick(dt) {
       if (state.playing) {
