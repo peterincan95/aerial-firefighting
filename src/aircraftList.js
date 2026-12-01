@@ -251,6 +251,15 @@ export function createAircraftList(root, { traces, tracks, roles, onPin }) {
     },
     refreshColours() { for (const row of rows.values()) applyColour(row); renderLegend(); },
     unpin() { if (pinned) setPinned(null); },
+    // Open an aircraft's details (from clicking it in the scene) and bring its row into view
+    open(callsign) {
+      this.update(time, true);
+      const row = rows.get(callsign);
+      if (!row) return;
+      setExpanded(callsign);
+      row.li.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    },
+    pin(callsign) { if (rows.has(callsign) && pinned !== callsign) setPinned(callsign); },
     // After a jump in time, update straight away (unpinning if need be) rather than on the next tick
     seek(t) { this.update(t, true); },
     // World position of an aircraft at time t (y in metres, before exaggeration)

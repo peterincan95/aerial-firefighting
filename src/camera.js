@@ -170,7 +170,9 @@ export function createCameraRig(camera, domElement, terrain, startTarget) {
     cb?.();
   }
 
+  let keepOnPress = null;            // (event) => true when a press shouldn't stop moves (e.g. picking an aircraft)
   domElement.addEventListener('pointerdown', (e) => {
+    if (keepOnPress?.(e)) return;
     if (e.button === 0) { move = null; endFollow(); }        // pan
     else if (move) move.toAz = null;                         // orbit
   }, { capture: true });
@@ -249,6 +251,7 @@ export function createCameraRig(camera, domElement, terrain, startTarget) {
       onFollowEnd = onEnd;
       startMove(null, distance, null);
     },
+    setKeepOnPress(fn) { keepOnPress = fn; },
     stopFollowing() {
       if (!follow) return;
       follow = null;

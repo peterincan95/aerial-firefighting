@@ -15,6 +15,7 @@ import { createDaylight } from './daylight.js';
 import { createPerimeters } from './perimeters.js';
 import { createTimeline } from './timeline.js';
 import { createAircraftList } from './aircraftList.js';
+import { createAircraftPicker } from './aircraftPicker.js';
 import { createCameraFx } from './fx.js';
 import { createCameraRig } from './camera.js';
 import '@fontsource/roboto/400.css';
@@ -127,6 +128,14 @@ async function init() {
       }, CONFIG.followDistance, () => aircraftList.unpin());
     },
   });
+  const picker = createAircraftPicker(canvas, document.getElementById('hover-ring'), {
+    camera,
+    heads,
+    tracks: meta.tracks,
+    onSelect: (callsign) => aircraftList.open(callsign),
+    onDoubleSelect: (callsign) => aircraftList.pin(callsign),
+  });
+  rig.setKeepOnPress(() => picker.hovered !== null);
   const fireBtn = document.getElementById('fire-btn');
   fireBtn.setAttribute('aria-label', COPY.zoomToFireLabel);
   fireBtn.title = COPY.zoomToFireLabel;
@@ -200,6 +209,9 @@ async function init() {
         { key: 'headPointSize', label: P.headPointSize, min: 1, max: 30, step: 0.5, unit: 'px', apply: () => heads.refresh() },
         { key: 'headPointIntensity', label: P.headPointIntensity, min: 0, max: 4, step: 0.05,
           apply: () => heads.refresh() },
+        { key: 'hoverRadius', label: P.hoverRadius, min: 4, max: 40, step: 1, unit: 'px', apply: () => {} },
+        { key: 'hoverRingSize', label: P.hoverRingSize, min: 8, max: 60, step: 1, unit: 'px', apply: () => picker.refresh() },
+        { key: 'hoverRingWidth', label: P.hoverRingWidth, min: 0.5, max: 6, step: 0.5, unit: 'px', apply: () => picker.refresh() },
       ] },
       { id: 'aircraftColours', title: P.groupAircraftColours,
         controls: meta.roles.map((role, i) => ({
@@ -319,6 +331,7 @@ async function init() {
     composer.render();
     // Labels go on top of the finished frame, untouched by post-processing
     labels.update(camera, rig.tiltAmount, rig.azimuth);
+    picker.update(t);
     renderer.autoClear = false;
     renderer.setRenderTarget(null);
     renderer.render(labels.scene, camera);
@@ -326,10 +339,11 @@ async function init() {
   });
 
   loadingEl.hidden = true;
+  if (CONFIG.autoplay) timeline.setPlaying(true);
 
   // Handy for tuning from the dev console (dev server only)
   if (import.meta.env.DEV) {
-    window.__viz = { scene, camera, rig, terrain, trails, heads, airports, labels, daylight, perimeters, timeline, aircraftList, bloom, fx, meta, renderer, composer, world, CONFIG };
+    window.__viz = { scene, camera, rig, terrain, trails, heads, airports, labels, daylight, perimeters, timeline, aircraftList, picker, bloom, fx, meta, renderer, composer, world, CONFIG };
   }
 }
 
