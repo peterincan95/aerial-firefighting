@@ -165,7 +165,7 @@ html, body {
   position: fixed;
   top: var(--gutter);
   right: var(--gutter);
-  width: 240px;
+  width: 260px;
   max-width: calc(100% - 2 * var(--gutter));
   background: var(--panel);
   border: 1px solid var(--panel-border);
@@ -196,24 +196,40 @@ html, body {
 
 .panel-body {
   display: grid;
-  gap: 12px;
-  padding: 2px 12px 12px;
+  padding: 0 12px 12px;
   max-height: calc(100vh - 2 * var(--gutter) - 40px - 80px); /* leave room for the timeline */
   max-height: calc(100dvh - 2 * var(--gutter) - 40px - 80px);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
-.panel-section {
-  margin-top: 4px;
-  padding-top: 10px;
-  border-top: 1px solid var(--panel-border);
+.panel-group { border-top: 1px solid var(--panel-border); }
+.panel-group-title { margin: 0; }
+.panel-group-title button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-dim);
+  font-family: inherit;
   font-size: 11px;
   font-weight: 600;
+  line-height: 1.2;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--text-dim);
+  text-align: left;
+  cursor: pointer;
 }
-.panel-section:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.panel-group-title button:hover,
+.panel-group.open .panel-group-title button { color: var(--text); }
+.panel-group-title button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: 4px; }
+.panel-group-title svg { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.15s; }
+.panel-group.open .panel-group-title svg { transform: rotate(90deg); }
+.panel-group-body { display: grid; gap: 12px; padding-bottom: 14px; }
+.panel-group-body[hidden] { display: none; }
 .panel-row { display: grid; gap: 2px; }
 .panel-row-head { display: flex; justify-content: space-between; color: var(--text-dim); }
 .panel-row-head output { color: var(--text); font-variant-numeric: tabular-nums; }
@@ -225,9 +241,10 @@ html, body {
 .panel-row input::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -4px; border-radius: 50%; background: #fff; }
 .panel-row input::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: #fff; }
 
-.panel-readout { padding-top: 2px; border-top: 1px solid var(--panel-border); padding-top: 10px; }
+.panel-readout output { text-align: right; }
 
 .panel-copy {
+  margin-top: 12px;
   height: 32px;
   border: 1px solid var(--panel-border);
   border-radius: 8px;

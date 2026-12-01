@@ -103,7 +103,6 @@ export const CONFIG = {
   maxZoomDistance: 600000,
   startZoomDistance: 253000,
   startTarget: { x: 19100, z: 92250 },   // world m — ground point at the centre of the opening view
-  startAzimuth: 0,             // degrees, 0 = looking north
   nearPlaneFactor: 0.005,      // near plane = zoom distance × this
   farPlaneFactor: 30,          // far plane = zoom distance × this
 
