@@ -62,8 +62,8 @@ html, body {
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 14px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(14px) saturate(1.3);
   -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
 }
 
 /* ---------- Data credit ---------- */
@@ -288,8 +288,8 @@ html, body {
   border-radius: 8px;
   background: rgba(18, 22, 28, 0.78);
   border: 1px solid rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   font-size: 14px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -365,8 +365,8 @@ html, body {
   background: var(--panel);
   border: 1px solid var(--panel-border);
   border-radius: 12px;
-  backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   z-index: 5;
   font-size: 13px;
 }
