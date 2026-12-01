@@ -1,9 +1,11 @@
 # Aerial Firefighting
 
-A 3D playback of the aircraft that fought the Palisades fire, 06:30 Jan 9 to
+A 3D playback of the aircraft that fought the Palisades fire, 07:30 Jan 9 to
 06:30 Jan 10 2025 (Pacific time): flight tracks drawn as glowing trails over
 USGS terrain and pre-fire Sentinel-2 imagery, in UTM zone 11N. Vite + three.js,
 no framework.
+
+Live site: https://peterincan95.github.io/aerial-firefighting/
 
 ## Running
 
@@ -26,6 +28,9 @@ panel isn't included in production builds.
   zoomed in; the overview always turns back to north-up.
 - **Timeline:** play/pause, scrub, playback speed. Space plays/pauses, arrow
   keys step 10 min.
+- **Aircraft list:** the aircraft in the air at the current time. Expand a row
+  for details; its pin has the camera follow that aircraft until it lands.
+- **Fire button (top right):** zooms to the fire.
 
 ## How it works
 
@@ -35,6 +40,24 @@ panel isn't included in production builds.
   resolution by on-screen error. Shading comes from baked object-space normal
   maps and sky-view (ambient occlusion) maps; Sentinel-2 imagery is blended in
   with a selectable blend mode.
+- **Airports** (`src/airports.js`): runways are painted into the terrain
+  shader as filtered rectangles, so they sit on the surface at every LOD; each
+  airport also has a constant-size ring marker and a name label
+  (`src/labels.js`) that stands upright when the view is tilted and lies flat
+  on the ground in the overview. Labels are drawn after post-processing so they
+  stay crisp, and labels that would overlap a busier airport's fade out.
+- **Time of day** (`src/daylight.js`): the sun's real position over the
+  scene at the playback time sets the sky and sun light brightness and colour
+  (night, twilight, golden hour, day; stops in `config.js`) and the sun's
+  direction. The baked AO doesn't change.
+- **Water**: a mask baked on the terrain map grid lets the shader give the
+  ocean its own colour and imagery strength, a smoother surface for sun glint,
+  and a Fresnel sheen that reflects the current sky light.
+- **Fire perimeters** (`src/perimeters.js`): each perimeter version is a
+  signed-distance field draped by the terrain shader. Around the time a new
+  version became current the fields blend, so the outline morphs into the
+  next one; fill and stroke have their own colour and opacity, a blend mode and
+  an optional glow.
 - **Trails** (`src/trails.js`) are one instanced draw call coloured by
   aircraft role. The shader hides future segments and fades by age, so
   scrubbing only changes a uniform.
@@ -54,6 +77,11 @@ Python (GDAL, numpy, scipy, pandas, pyproj, requests). Only
 - `lo_res_terrain/*.tif` and `hi_res_terrain/*.tif`: USGS 3DEP 1″ and 1/3″
   DEM tiles covering the boxes.
 - `aircraft_locations.json`: one GeoJSON point per position report.
+- `water_mask.json`: water polygons (Esri JSON, WGS84).
+- `fire_perimeter.geojson`: versions of the fire perimeter, each with the
+  time it became current (`GDB_FROM_DATE` / `GDB_TO_DATE`).
+- `airport_locations.json` and `runway_locations.json`: airport points
+  (OurAirports) and FAA runway polygons.
 
 Then run, in order:
 
@@ -62,3 +90,14 @@ Then run, in order:
 3. `scripts/prep_imagery.py`: cloud-free pre-fire Sentinel-2 composites from
    Microsoft Planetary Computer (downloads several GB on the first run; scenes
    are cached in `scripts/.cache/`).
+4. `scripts/prep_airports.py`: the airports with aircraft on the ground during
+   the time window, and their runways.
+5. `scripts/prep_perimeters.py`: a signed-distance field for each perimeter
+   version current during the time window.
+6. `scripts/prep_water.py`: a water mask for each terrain level.
+
+## Deploying
+
+Every push to `main` builds the site and deploys it to GitHub Pages
+(`.github/workflows/deploy-pages.yml`). Work goes into `dev`; a release is a
+`dev` → `main` PR.

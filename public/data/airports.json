@@ -1,0 +1,304 @@
+[
+ {
+  "ident": "KWJF",
+  "name": "General William J Fox Airfield",
+  "type": "medium_airport",
+  "x": 32589.0,
+  "z": 27868.6,
+  "elevation": 716.6,
+  "aircraft": 9,
+  "groundReports": 2104,
+  "runways": [
+   {
+    "designator": "06/24",
+    "surface": "ASPH",
+    "x": 32622.1,
+    "z": 27874.6,
+    "dx": 0.95505,
+    "dz": -0.29644,
+    "halfLength": 1097.0,
+    "halfWidth": 22.9
+   }
+  ]
+ },
+ {
+  "ident": "KSBD",
+  "name": "San Bernardino International Airport",
+  "type": "large_airport",
+  "x": 122352.7,
+  "z": 99972.6,
+  "elevation": 353.3,
+  "aircraft": 4,
+  "groundReports": 912,
+  "runways": [
+   {
+    "designator": "06/24",
+    "surface": "CONC",
+    "x": 122511.0,
+    "z": 100123.9,
+    "dx": 0.94303,
+    "dz": -0.3327,
+    "halfLength": 1523.3,
+    "halfWidth": 30.5
+   }
+  ]
+ },
+ {
+  "ident": "KVNY",
+  "name": "Van Nuys Airport",
+  "type": "medium_airport",
+  "x": 6912.7,
+  "z": 86455.5,
+  "elevation": 244.4,
+  "aircraft": 7,
+  "groundReports": 197,
+  "runways": [
+   {
+    "designator": "16L/34R",
+    "surface": "ASPH",
+    "x": 6965.9,
+    "z": 86045.8,
+    "dx": -0.06367,
+    "dz": -0.99797,
+    "halfLength": 611.4,
+    "halfWidth": 11.4
+   },
+   {
+    "designator": "16R/34L",
+    "surface": "ASPH",
+    "x": 6890.5,
+    "z": 86660.2,
+    "dx": -0.06369,
+    "dz": -0.99797,
+    "halfLength": 1219.1,
+    "halfWidth": 22.9
+   }
+  ]
+ },
+ {
+  "ident": "KPTV",
+  "name": "Porterville Municipal Airport",
+  "type": "small_airport",
+  "x": -41699.4,
+  "z": -116322.3,
+  "elevation": 134.7,
+  "aircraft": 4,
+  "groundReports": 180,
+  "runways": [
+   {
+    "designator": "12/30",
+    "surface": "ASPH",
+    "x": -41672.8,
+    "z": -116321.0,
+    "dx": -0.68851,
+    "dz": -0.72523,
+    "halfLength": 908.4,
+    "halfWidth": 22.9
+   }
+  ]
+ },
+ {
+  "ident": "KCMA",
+  "name": "Camarillo Airport",
+  "type": "medium_airport",
+  "x": -48729.6,
+  "z": 85044.2,
+  "elevation": 23.5,
+  "aircraft": 11,
+  "groundReports": 175,
+  "runways": [
+   {
+    "designator": "08/26",
+    "surface": "CONC+ASPH",
+    "x": -48762.0,
+    "z": 85037.0,
+    "dx": -0.99954,
+    "dz": -0.03035,
+    "halfLength": 916.4,
+    "halfWidth": 22.9
+   }
+  ]
+ },
+ {
+  "ident": "KWHP",
+  "name": "Whiteman Airport",
+  "type": "small_airport",
+  "x": 14082.6,
+  "z": 81067.4,
+  "elevation": 305.7,
+  "aircraft": 3,
+  "groundReports": 94,
+  "runways": [
+   {
+    "designator": "12/30",
+    "surface": "ASPH",
+    "x": 14043.2,
+    "z": 81069.9,
+    "dx": -0.64905,
+    "dz": -0.76075,
+    "halfLength": 627.9,
+    "halfWidth": 11.4
+   }
+  ]
+ },
+ {
+  "ident": "KFUL",
+  "name": "Fullerton Municipal Airport",
+  "type": "small_airport",
+  "x": 53538.8,
+  "z": 124481.7,
+  "elevation": 29.3,
+  "aircraft": 2,
+  "groundReports": 68,
+  "runways": [
+   {
+    "designator": "06/24",
+    "surface": "ASPH",
+    "x": 53557.8,
+    "z": 124479.6,
+    "dx": 0.97641,
+    "dz": -0.21593,
+    "halfLength": 475.5,
+    "halfWidth": 11.4
+   }
+  ]
+ },
+ {
+  "ident": "KSBA",
+  "name": "Santa Barbara Municipal Airport",
+  "type": "medium_airport",
+  "x": -116811.7,
+  "z": 59805.0,
+  "elevation": 4.0,
+  "aircraft": 1,
+  "groundReports": 59,
+  "runways": [
+   {
+    "designator": "07/25",
+    "surface": "ASPH",
+    "x": -117231.5,
+    "z": 59626.1,
+    "dx": -1.0,
+    "dz": -0.00291,
+    "halfLength": 922.8,
+    "halfWidth": 22.9
+   },
+   {
+    "designator": "15L/33R",
+    "surface": "ASPH",
+    "x": -116691.8,
+    "z": 59917.9,
+    "dx": -0.2202,
+    "dz": -0.97546,
+    "halfLength": 637.3,
+    "halfWidth": 11.4
+   },
+   {
+    "designator": "15R/33L",
+    "surface": "ASPH",
+    "x": -116799.7,
+    "z": 59942.1,
+    "dx": -0.22036,
+    "dz": -0.97542,
+    "halfLength": 637.9,
+    "halfWidth": 15.3
+   }
+  ]
+ },
+ {
+  "ident": "KHMT",
+  "name": "Hemet Ryan Airport",
+  "type": "small_airport",
+  "x": 142046.3,
+  "z": 140214.4,
+  "elevation": 460.9,
+  "aircraft": 2,
+  "groundReports": 49,
+  "runways": [
+   {
+    "designator": "04/22",
+    "surface": "ASPH",
+    "x": 142216.3,
+    "z": 140077.7,
+    "dx": 0.89066,
+    "dz": -0.45467,
+    "halfLength": 306.7,
+    "halfWidth": 3.8
+   },
+   {
+    "designator": "05/23",
+    "surface": "ASPH",
+    "x": 142063.1,
+    "z": 140276.0,
+    "dx": 0.89032,
+    "dz": -0.45535,
+    "halfLength": 657.3,
+    "halfWidth": 15.2
+   }
+  ]
+ },
+ {
+  "ident": "KF70",
+  "name": "French Valley Airport",
+  "type": "small_airport",
+  "x": 132298.1,
+  "z": 157924.7,
+  "elevation": 411.5,
+  "aircraft": 1,
+  "groundReports": 43,
+  "runways": [
+   {
+    "designator": "18/36",
+    "surface": "ASPH",
+    "x": 132254.0,
+    "z": 157926.9,
+    "dx": 0.21633,
+    "dz": -0.97632,
+    "halfLength": 914.0,
+    "halfWidth": 11.4
+   }
+  ]
+ },
+ {
+  "ident": "KCNO",
+  "name": "Chino Airport",
+  "type": "small_airport",
+  "x": 85333.6,
+  "z": 113344.1,
+  "elevation": 198.1,
+  "aircraft": 1,
+  "groundReports": 33,
+  "runways": [
+   {
+    "designator": "03/21",
+    "surface": "ASPH",
+    "x": 85417.5,
+    "z": 113260.6,
+    "dx": 0.70426,
+    "dz": -0.70995,
+    "halfLength": 749.4,
+    "halfWidth": 22.9
+   },
+   {
+    "designator": "08L/26R",
+    "surface": "ASPH",
+    "x": 85173.4,
+    "z": 113223.7,
+    "dx": 0.99999,
+    "dz": -0.00399,
+    "halfLength": 740.1,
+    "halfWidth": 22.9
+   },
+   {
+    "designator": "08R/26L",
+    "surface": "ASPH",
+    "x": 85500.7,
+    "z": 113466.1,
+    "dx": 0.99999,
+    "dz": -0.00386,
+    "halfLength": 1066.4,
+    "halfWidth": 22.9
+   }
+  ]
+ }
+]

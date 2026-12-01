@@ -37,9 +37,9 @@ MAX_GAP = 300           # s — longer silences split a track
 TAXI_SPEED = 40         # kt — on-ground reports slower than this are dropped
 ALT_SMOOTH = 5          # samples, centred moving average on altitude
 MIN_AGL = 15.0          # m — keep traces at least this far above the ground
-# Time window shown in the app: 06:30 PST Jan 9 to 06:30 PST Jan 10 2025 (PST = UTC-8).
+# Time window shown in the app: 07:30 PST Jan 9 to 06:30 PST Jan 10 2025 (PST = UTC-8).
 # Reports outside it are dropped; the timeline starts at WINDOW_START and runs the full window.
-WINDOW_START = datetime(2025, 1, 9, 14, 30, tzinfo=timezone.utc)
+WINDOW_START = datetime(2025, 1, 9, 15, 30, tzinfo=timezone.utc)
 WINDOW_END = datetime(2025, 1, 10, 14, 30, tzinfo=timezone.utc)
 
 

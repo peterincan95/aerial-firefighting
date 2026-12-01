@@ -14,14 +14,49 @@ export const CONFIG = {
   terrainTiles: { wide: 12, narrow: 8 },
 
   // Sentinel-2 imagery, blended into the terrain colour (before lighting)
-  imageryStrength: 0.47,       // 0 = plain terrain colour, 1 = full blend
+  imageryStrength: 0.47,       // 0 = plain terrain colour, 1 = full blend (close up, fully tilted)
+  imageryStrengthOverview: 0.04,  // blend strength in the top-down overview; eased with tilt
   imageryBlendMode: 'softLight',  // normal, multiply, screen, overlay, softLight, hardLight, color, luminosity
   imageryBrightness: 1.35,        // multiplier on the imagery before blending
   imagerySaturation: 1.17,      // 0 = greyscale imagery, 1 = original colour
+
+  // Water (from the water mask): own colour, imagery influence, sun glint and sky sheen
+  waterColor: '#14334d',
+  waterImageryStrength: 0,  // how much of the imagery shows through on the water
+  waterRoughness: 0.31,        // lower = tighter, brighter sun glint
+  waterSheen: 0.41,             // strength of the sky reflected at grazing angles
   // each level is split into N × N LOD tiles
   terrainLodSteps: [1, 2, 4],  // mesh resolutions per tile: every Nth height sample
   terrainLodError: 1.5,        // px — max on-screen height error before a finer mesh is used
   terrainLodHysteresis: 0.1,   // fraction of the switch distance, stops flicker at the boundary
+
+  // Airports and runways (only the fields the aircraft used)
+  runwayColor: '#e8ecef',
+  runwayOpacity: 0.85,         // how strongly runways are painted over the terrain
+  airportColor: '#ffffff',
+  airportMarkerSize: 14,       // px
+  airportMarkerOpacity: 0.8,
+  // Airport labels: upright billboards when tilted, lying on the ground in the overview
+  labelFont: "Roboto, sans-serif",   // bundled (@fontsource/roboto), like the rest of the UI
+  labelFontWeight: 500,
+  labelSize: 16,               // px — font size
+  labelGap: 4,                 // px between the marker and the text
+  labelOpacity: 1,
+  labelShadow: 0.6,            // opacity of the soft dark shadow behind the text
+  labelPadding: 6,             // px — labels closer than this to a busier airport's label hide
+  labelFadeTime: 0.4,          // s — fade when a label hides or reappears
+  labelStandStart: 0.35,       // tilt amount (0–1) where labels start to stand up…
+  labelStandEnd: 0.8,          // …and where they're fully upright
+
+  // Fire perimeters, draped on the terrain and morphing from one mapped version to the next
+  perimeterFillColor: '#6e1111',
+  perimeterFillOpacity: 1,
+  perimeterStrokeColor: '#fe8181',
+  perimeterStrokeOpacity: 0,
+  perimeterStrokeWidth: 0,       // px
+  perimeterEmissive: 0.5,        // glow of fill and stroke, independent of lighting
+  perimeterBlendMode: 'screen',  // how fill and stroke blend with the terrain (see imageryBlendMode)
+  perimeterBlendTime: 19500,      // s — crossfade between versions, centred on each version's time
 
   // Lighting
   skyColor: '#c4d3e0',
@@ -30,11 +65,28 @@ export const CONFIG = {
   sunColor: '#e6eef5',
   sunIntensity: 0.65,          // weak key light so relief stays readable
   aoIntensity: 1.35,              // strength of the baked sky-view occlusion
-  exposure: 1.35,
+  exposure: 1.4,
+
+  // Time of day: light follows the real sun over the scene at the playback time
+  sceneLatitude: 34.07,        // fire area, for the sun position
+  sceneLongitude: -118.54,
+  daylightStrength: 1,         // 0 = always the daytime look, 1 = full day/night cycle
+  sunFollowsTime: true,        // sun light comes from the real sun azimuth
+  sunMinElevation: 20,         // degrees — the light's direction never goes lower than this
+  // Look by sun elevation (degrees). Intensities multiply skyIntensity / sunIntensity; tints
+  // multiply skyColor / sunColor. Interpolated smoothly between stops.
+  daylightStops: [
+    { elevation: -18, skyIntensity: 0.4, sunIntensity: 0.35, skyTint: '#8fa3d8', sunTint: '#a6b8e8' },   // night
+    { elevation: -8, skyIntensity: 0.5, sunIntensity: 0.4, skyTint: '#a0a6d4', sunTint: '#b4aade' },     // nautical twilight
+    { elevation: -2, skyIntensity: 0.68, sunIntensity: 0.55, skyTint: '#d0b8cc', sunTint: '#ffa77a' },   // civil twilight
+    { elevation: 3, skyIntensity: 0.82, sunIntensity: 0.9, skyTint: '#f6d2b4', sunTint: '#ffb070' },     // sunrise / sunset
+    { elevation: 12, skyIntensity: 0.94, sunIntensity: 1, skyTint: '#fcebd8', sunTint: '#ffd8aa' },      // golden hour
+    { elevation: 30, skyIntensity: 1, sunIntensity: 1, skyTint: '#ffffff', sunTint: '#ffffff' },         // day
+  ],
 
   // Trails. Colours by role, in the order of meta.roles (placeholders until roles are settled):
   // Helicopter, Large Air Tanker, Mapping, Super Scooper, Tactical, Tanker, Very Large Air Tanker
-  roleColors: ['#8fd3ff', '#ff4a3d', '#7dff8a', '#ffe14a', '#d79bff', '#ff4a3d', '#ff4a3d'],
+  roleColors: ['#4dbbff', '#ff4a3d', '#7dff8a', '#ffe74d', '#d79bff', '#ff4a3d', '#ff4a3d'],
   headColor: '#ffffff',
   trailWidth: 3.5,             // px
   headWidthBoost: 1.2,         // extra width at the head (multiplier)
@@ -65,9 +117,13 @@ export const CONFIG = {
   northLockTilt: 0.35,         // below this tilt amount (0–1) rotation is off and the view turns north
   northReorientTime: 1.5,        // s — time to swing back to north-up
   minZoomDistance: 1500,       // m from the ground point at screen centre
-  maxZoomDistance: 600000,
-  startZoomDistance: 70000,
-  startAzimuth: 0,             // degrees, 0 = looking north
+  maxZoomDistance: 280000,
+  startZoomDistance: 253000,
+  startTarget: { x: 19100, z: 92250 },   // world m — ground point at the centre of the opening view
+  fireViewTarget: { x: 4000, z: 101500 },  // world m — centre of the "zoom to fire" view
+  fireViewDistance: 45000,     // m — zoom distance of the "zoom to fire" view
+  followDistance: 8000,        // m — zoom distance when the camera starts following an aircraft
+  cameraFlyTime: 2.5,          // s — length of camera moves to the fire / to a followed aircraft
   nearPlaneFactor: 0.005,      // near plane = zoom distance × this
   farPlaneFactor: 30,          // far plane = zoom distance × this
 
@@ -81,7 +137,7 @@ export const CONFIG = {
   motionBlur: 1.45,            // fraction of each frame's camera motion smeared
   motionBlurMax: 0.06,         // cap on blur length, fraction of screen
 
-  // Playback (data spans 24 h)
+  // Playback (data spans 23 h, 07:30 Jan 9 – 06:30 Jan 10 Pacific)
   speeds: [60, 300, 900, 1800, 3600],
   defaultSpeed: 300,
   keyboardStep: 600,           // s per arrow-key press
