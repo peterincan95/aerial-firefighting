@@ -5,6 +5,8 @@ A 3D playback of the aircraft that fought the Palisades fire, 07:30 Jan 9 to
 USGS terrain and pre-fire Sentinel-2 imagery, in UTM zone 11N. Vite + three.js,
 no framework.
 
+Live site: https://peterincan95.github.io/aerial-firefighting/
+
 ## Running
 
 ```
@@ -26,6 +28,9 @@ panel isn't included in production builds.
   zoomed in; the overview always turns back to north-up.
 - **Timeline:** play/pause, scrub, playback speed. Space plays/pauses, arrow
   keys step 10 min.
+- **Aircraft list:** the aircraft in the air at the current time. Expand a row
+  for details; its pin has the camera follow that aircraft until it lands.
+- **Fire button (top right):** zooms to the fire.
 
 ## How it works
 
@@ -90,3 +95,9 @@ Then run, in order:
 5. `scripts/prep_perimeters.py`: a signed-distance field for each perimeter
    version current during the time window.
 6. `scripts/prep_water.py`: a water mask for each terrain level.
+
+## Deploying
+
+Every push to `main` builds the site and deploys it to GitHub Pages
+(`.github/workflows/deploy-pages.yml`). Work goes into `dev`; a release is a
+`dev` → `main` PR.
