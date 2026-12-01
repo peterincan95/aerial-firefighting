@@ -1,7 +1,7 @@
 # Aerial Firefighting
 
 A 3D playback of the aircraft that fought the Palisades fire, 07:30 Jan 9 to
-06:30 Jan 10 2025 (Pacific time): flight tracks drawn as glowing trails over
+midnight that night, Jan 9 2025 (Pacific time): flight tracks drawn as glowing trails over
 USGS terrain and pre-fire Sentinel-2 imagery, in UTM zone 11N. Vite + three.js,
 no framework.
 
