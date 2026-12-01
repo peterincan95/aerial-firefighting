@@ -1,10 +1,10 @@
 // All user-facing text lives here.
 export const COPY = {
   // Placeholder text until real copy is supplied
-  pageTitle: 'Lorem ipsum dolor sit amet',
-  loading: 'Lorem ipsum dolor sit amet…',
-  loadError: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-  dataCredit: 'Lorem ipsum: dolor, sit amet, consectetur',
+  pageTitle: 'One day over the Palisades Fire',
+  loading: 'Loading Scene…',
+  loadError: 'Scene failed to load. An error was encountered',
+  dataCredit: 'Data: FlightAware, Esri',
   // Accessible labels for controls
   playLabel: 'Play',
   pauseLabel: 'Pause',
@@ -62,6 +62,14 @@ export const PANEL_COPY = {
   runwayOpacity: 'Runway opacity',
   airportMarkerSize: 'Marker size',
   airportMarkerOpacity: 'Marker opacity',
+  labelSize: 'Label size (px)',
+  labelGap: 'Label gap (px)',
+  labelOpacity: 'Label opacity',
+  labelStandStart: 'Labels stand from tilt',
+  labelStandEnd: 'Labels upright at tilt',
+  daylightStrength: 'Time of day strength',
+  sunMinElevation: 'Lowest sun angle (°)',
+  sunReadout: 'Sun',
   frameReadout: 'Frame time',
   bloomStrength: 'Bloom strength',
   lineThickness: 'Line thickness',

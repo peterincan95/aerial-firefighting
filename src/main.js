@@ -10,6 +10,8 @@ import { createTerrain, BLEND_MODES } from './terrain.js';
 import { createTrails } from './trails.js';
 import { createHeads } from './heads.js';
 import { createAirports } from './airports.js';
+import { createAirportLabels } from './labels.js';
+import { createDaylight } from './daylight.js';
 import { createTimeline } from './timeline.js';
 import { createCameraFx } from './fx.js';
 import { createCameraRig } from './camera.js';
@@ -65,9 +67,10 @@ async function init() {
   world.add(heads.points);
 
   // ---------- Camera ----------
-  // Open centred on the detailed area around the fire
-  const ne = terrain.narrowExtent;
-  const startPoint = new THREE.Vector3((ne.xMin + ne.xMax) / 2, 0, (ne.zMin + ne.zMax) / 2);
+  // Opening view: top-down over the region, from CONFIG.startTarget / startZoomDistance
+  const startPoint = new THREE.Vector3(CONFIG.startTarget.x, 0, CONFIG.startTarget.z);
+
+  const labels = await createAirportLabels(airportList, terrain, renderer);
 
   const camera = new THREE.PerspectiveCamera(40, 1, 10, 1e6);
   const rig = createCameraRig(camera, canvas, terrain, startPoint);
@@ -91,6 +94,8 @@ async function init() {
   composer.addPass(new OutputPass());
 
   // ---------- Timeline ----------
+  const daylight = createDaylight(sky, sun, meta.startTime);
+
   const timeline = createTimeline(document.getElementById('timeline'), {
     duration: meta.duration,
     startTime: meta.startTime,
@@ -142,11 +147,17 @@ async function init() {
       { key: 'airportMarkerSize', label: PANEL_COPY.airportMarkerSize, min: 4, max: 40, step: 1, apply: () => airports.refresh() },
       { key: 'airportMarkerOpacity', label: PANEL_COPY.airportMarkerOpacity, min: 0, max: 1, step: 0.01,
         apply: () => airports.refresh() },
+      { key: 'labelSize', label: PANEL_COPY.labelSize, min: 6, max: 40, step: 0.5, apply: noop },
+      { key: 'labelGap', label: PANEL_COPY.labelGap, min: 0, max: 30, step: 1, apply: noop },
+      { key: 'labelOpacity', label: PANEL_COPY.labelOpacity, min: 0, max: 1, step: 0.01, apply: noop },
+      { key: 'labelStandStart', label: PANEL_COPY.labelStandStart, min: 0, max: 1, step: 0.05, apply: noop },
+      { key: 'labelStandEnd', label: PANEL_COPY.labelStandEnd, min: 0, max: 1, step: 0.05, apply: noop },
       { section: PANEL_COPY.sectionLighting },
-      { key: 'skyIntensity', label: PANEL_COPY.skyIntensity, min: 0, max: 5, step: 0.05,
-        apply: (v) => { sky.intensity = v; } },
-      { key: 'sunIntensity', label: PANEL_COPY.sunIntensity, min: 0, max: 4, step: 0.05,
-        apply: (v) => { sun.intensity = v; } },
+      // sky / sun lights are set every frame by the time-of-day lighting from these values
+      { key: 'skyIntensity', label: PANEL_COPY.skyIntensity, min: 0, max: 5, step: 0.05, apply: noop },
+      { key: 'sunIntensity', label: PANEL_COPY.sunIntensity, min: 0, max: 4, step: 0.05, apply: noop },
+      { key: 'daylightStrength', label: PANEL_COPY.daylightStrength, min: 0, max: 1, step: 0.05, apply: noop },
+      { key: 'sunMinElevation', label: PANEL_COPY.sunMinElevation, min: 0, max: 60, step: 1, apply: noop },
       { key: 'aoIntensity', label: PANEL_COPY.aoIntensity, min: 0, max: 1.5, step: 0.05,
         apply: (v) => terrain.materials.forEach((m) => { m.aoMapIntensity = v; }) },
       { section: PANEL_COPY.sectionCamera },
@@ -183,6 +194,7 @@ async function init() {
         }
         return `${(tris / 1e6).toFixed(2)} M tris`;
       } },
+      { label: PANEL_COPY.sunReadout, get: () => `${daylight.state.elevationDeg.toFixed(1)}°` },
       { label: PANEL_COPY.frameReadout, get: () => `${frameMs.toFixed(1)} ms${fx.motionActive ? ' · blur' : ''}` },
     ]);
   }
@@ -200,6 +212,7 @@ async function init() {
     terrain.setLodScale(h * pr, camera.fov);
     heads.setPixelRatio(pr);
     airports.setPixelRatio(pr);
+    labels.setViewportHeight(h * pr);
   }
   new ResizeObserver(resize).observe(canvas);
   resize();
@@ -215,17 +228,24 @@ async function init() {
     const t = timeline.tick(dt);
     trails.setTime(t);
     heads.setTime(t);
+    daylight.update(t);
     rig.update(dt);
     scene.fog.density = CONFIG.fogAmount / rig.distance;
     fx.update(dt, rig.tiltAmount, rig.distance, t);
     composer.render();
+    // Labels go on top of the finished frame, untouched by post-processing
+    labels.update(camera, rig.tiltAmount, rig.azimuth);
+    renderer.autoClear = false;
+    renderer.setRenderTarget(null);
+    renderer.render(labels.scene, camera);
+    renderer.autoClear = true;
   });
 
   loadingEl.hidden = true;
 
   // Handy for tuning from the dev console (dev server only)
   if (import.meta.env.DEV) {
-    window.__viz = { scene, camera, rig, terrain, trails, heads, airports, timeline, bloom, fx, meta, renderer, composer, world, CONFIG };
+    window.__viz = { scene, camera, rig, terrain, trails, heads, airports, labels, daylight, timeline, bloom, fx, meta, renderer, composer, world, CONFIG };
   }
 }
 

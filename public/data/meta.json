@@ -213,8 +213,8 @@
   "Tanker",
   "Very Large Air Tanker"
  ],
- "startTime": "2025-01-09T14:30:00Z",
- "duration": 86400.0,
+ "startTime": "2025-01-09T15:30:00Z",
+ "duration": 82800.0,
  "tracks": [
   {
    "callsign": "ATK51",
@@ -223,8 +223,8 @@
    "operator": "AvCenter",
    "start": 0,
    "count": 5064,
-   "tStart": 37035.0,
-   "tEnd": 50177.0
+   "tStart": 33435.0,
+   "tEnd": 46577.0
   },
   {
    "callsign": "ATK51",
@@ -233,8 +233,8 @@
    "operator": "AvCenter",
    "start": 5064,
    "count": 1856,
-   "tStart": 53476.0,
-   "tEnd": 59291.0
+   "tStart": 49876.0,
+   "tEnd": 55691.0
   },
   {
    "callsign": "CFR120",
@@ -243,8 +243,8 @@
    "operator": "California Department of Forestry",
    "start": 6920,
    "count": 5281,
-   "tStart": 25364.0,
-   "tEnd": 38980.0
+   "tStart": 21764.0,
+   "tEnd": 35380.0
   },
   {
    "callsign": "CFR140",
@@ -253,8 +253,8 @@
    "operator": "California Department of Forestry",
    "start": 12201,
    "count": 5265,
-   "tStart": 18998.0,
-   "tEnd": 33269.0
+   "tStart": 15398.0,
+   "tEnd": 29669.0
   },
   {
    "callsign": "CFR601",
@@ -263,8 +263,8 @@
    "operator": "California Department of Forestry",
    "start": 17466,
    "count": 1545,
-   "tStart": 30798.0,
-   "tEnd": 38282.0
+   "tStart": 27198.0,
+   "tEnd": 34682.0
   },
   {
    "callsign": "CFR602",
@@ -273,8 +273,8 @@
    "operator": "California Department of Forestry",
    "start": 19011,
    "count": 272,
-   "tStart": 13248.0,
-   "tEnd": 15049.0
+   "tStart": 9648.0,
+   "tEnd": 11449.0
   },
   {
    "callsign": "CFR602",
@@ -283,8 +283,8 @@
    "operator": "California Department of Forestry",
    "start": 19283,
    "count": 249,
-   "tStart": 35975.0,
-   "tEnd": 37289.0
+   "tStart": 32375.0,
+   "tEnd": 33689.0
   },
   {
    "callsign": "CFR602",
@@ -293,8 +293,8 @@
    "operator": "California Department of Forestry",
    "start": 19532,
    "count": 2246,
-   "tStart": 42568.0,
-   "tEnd": 49967.0
+   "tStart": 38968.0,
+   "tEnd": 46367.0
   },
   {
    "callsign": "CFR602",
@@ -303,8 +303,8 @@
    "operator": "California Department of Forestry",
    "start": 21778,
    "count": 397,
-   "tStart": 55743.0,
-   "tEnd": 57495.0
+   "tStart": 52143.0,
+   "tEnd": 53895.0
   },
   {
    "callsign": "CFR605",
@@ -313,8 +313,8 @@
    "operator": "California Department of Forestry",
    "start": 22175,
    "count": 739,
-   "tStart": 36872.0,
-   "tEnd": 40206.0
+   "tStart": 33272.0,
+   "tEnd": 36606.0
   },
   {
    "callsign": "CFR605",
@@ -323,8 +323,8 @@
    "operator": "California Department of Forestry",
    "start": 22914,
    "count": 2037,
-   "tStart": 43443.0,
-   "tEnd": 50250.0
+   "tStart": 39843.0,
+   "tEnd": 46650.0
   },
   {
    "callsign": "CFR605",
@@ -333,8 +333,8 @@
    "operator": "California Department of Forestry",
    "start": 24951,
    "count": 290,
-   "tStart": 54460.0,
-   "tEnd": 56041.0
+   "tStart": 50860.0,
+   "tEnd": 52441.0
   },
   {
    "callsign": "CFR75",
@@ -343,8 +343,8 @@
    "operator": "California Department of Forestry",
    "start": 25241,
    "count": 874,
-   "tStart": 35904.0,
-   "tEnd": 40474.0
+   "tStart": 32304.0,
+   "tEnd": 36874.0
   },
   {
    "callsign": "CFR78",
@@ -353,8 +353,8 @@
    "operator": "California Department of Forestry",
    "start": 26115,
    "count": 482,
-   "tStart": 14752.0,
-   "tEnd": 17518.0
+   "tStart": 11152.0,
+   "tEnd": 13918.0
   },
   {
    "callsign": "CFR78",
@@ -363,8 +363,8 @@
    "operator": "California Department of Forestry",
    "start": 26597,
    "count": 1418,
-   "tStart": 27928.0,
-   "tEnd": 32769.0
+   "tStart": 24328.0,
+   "tEnd": 29169.0
   },
   {
    "callsign": "CFR78",
@@ -373,8 +373,8 @@
    "operator": "California Department of Forestry",
    "start": 28015,
    "count": 409,
-   "tStart": 33365.0,
-   "tEnd": 35231.0
+   "tStart": 29765.0,
+   "tEnd": 31631.0
   },
   {
    "callsign": "CFR78",
@@ -383,8 +383,8 @@
    "operator": "California Department of Forestry",
    "start": 28424,
    "count": 392,
-   "tStart": 36024.0,
-   "tEnd": 38725.0
+   "tStart": 32424.0,
+   "tEnd": 35125.0
   },
   {
    "callsign": "CFR79",
@@ -393,8 +393,8 @@
    "operator": "California Department of Forestry",
    "start": 28816,
    "count": 518,
-   "tStart": 11222.0,
-   "tEnd": 14487.0
+   "tStart": 7622.0,
+   "tEnd": 10887.0
   },
   {
    "callsign": "CFR79",
@@ -403,8 +403,8 @@
    "operator": "California Department of Forestry",
    "start": 29334,
    "count": 417,
-   "tStart": 15014.0,
-   "tEnd": 17087.0
+   "tStart": 11414.0,
+   "tEnd": 13487.0
   },
   {
    "callsign": "CFR79",
@@ -413,8 +413,8 @@
    "operator": "California Department of Forestry",
    "start": 29751,
    "count": 645,
-   "tStart": 17648.0,
-   "tEnd": 20172.0
+   "tStart": 14048.0,
+   "tEnd": 16572.0
   },
   {
    "callsign": "CFR79",
@@ -423,8 +423,8 @@
    "operator": "California Department of Forestry",
    "start": 30396,
    "count": 479,
-   "tStart": 22869.0,
-   "tEnd": 25221.0
+   "tStart": 19269.0,
+   "tEnd": 21621.0
   },
   {
    "callsign": "CFR79",
@@ -433,8 +433,8 @@
    "operator": "California Department of Forestry",
    "start": 30875,
    "count": 485,
-   "tStart": 26134.0,
-   "tEnd": 28256.0
+   "tStart": 22534.0,
+   "tEnd": 24656.0
   },
   {
    "callsign": "CFR79",
@@ -443,8 +443,8 @@
    "operator": "California Department of Forestry",
    "start": 31360,
    "count": 381,
-   "tStart": 29157.0,
-   "tEnd": 31069.0
+   "tStart": 25557.0,
+   "tEnd": 27469.0
   },
   {
    "callsign": "CFR79",
@@ -453,8 +453,8 @@
    "operator": "California Department of Forestry",
    "start": 31741,
    "count": 452,
-   "tStart": 33810.0,
-   "tEnd": 35946.0
+   "tStart": 30210.0,
+   "tEnd": 32346.0
   },
   {
    "callsign": "CFR79",
@@ -463,8 +463,8 @@
    "operator": "California Department of Forestry",
    "start": 32193,
    "count": 561,
-   "tStart": 37417.0,
-   "tEnd": 40533.0
+   "tStart": 33817.0,
+   "tEnd": 36933.0
   },
   {
    "callsign": "FIRE1",
@@ -473,8 +473,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 32754,
    "count": 447,
-   "tStart": 25797.0,
-   "tEnd": 27085.0
+   "tStart": 22197.0,
+   "tEnd": 23485.0
   },
   {
    "callsign": "FIRE1",
@@ -483,8 +483,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 33201,
    "count": 406,
-   "tStart": 27087.0,
-   "tEnd": 28221.0
+   "tStart": 23487.0,
+   "tEnd": 24621.0
   },
   {
    "callsign": "FIRE1",
@@ -493,8 +493,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 33607,
    "count": 557,
-   "tStart": 28223.0,
-   "tEnd": 29802.0
+   "tStart": 24623.0,
+   "tEnd": 26202.0
   },
   {
    "callsign": "FIRE1",
@@ -503,8 +503,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 34164,
    "count": 349,
-   "tStart": 30817.0,
-   "tEnd": 32080.0
+   "tStart": 27217.0,
+   "tEnd": 28480.0
   },
   {
    "callsign": "FIRE2",
@@ -513,8 +513,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 34513,
    "count": 101,
-   "tStart": 47293.0,
-   "tEnd": 47551.0
+   "tStart": 43693.0,
+   "tEnd": 43951.0
   },
   {
    "callsign": "FIRE3",
@@ -523,8 +523,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 34614,
    "count": 389,
-   "tStart": 8998.0,
-   "tEnd": 10274.0
+   "tStart": 5398.0,
+   "tEnd": 6674.0
   },
   {
    "callsign": "FIRE3",
@@ -533,8 +533,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 35003,
    "count": 293,
-   "tStart": 10284.0,
-   "tEnd": 11599.0
+   "tStart": 6684.0,
+   "tEnd": 7999.0
   },
   {
    "callsign": "FIRE3",
@@ -543,8 +543,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 35296,
    "count": 313,
-   "tStart": 11605.0,
-   "tEnd": 12966.0
+   "tStart": 8005.0,
+   "tEnd": 9366.0
   },
   {
    "callsign": "FIRE3",
@@ -553,8 +553,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 35609,
    "count": 38,
-   "tStart": 12967.0,
-   "tEnd": 13072.0
+   "tStart": 9367.0,
+   "tEnd": 9472.0
   },
   {
    "callsign": "FIRE3",
@@ -563,8 +563,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 35647,
    "count": 116,
-   "tStart": 13426.0,
-   "tEnd": 13859.0
+   "tStart": 9826.0,
+   "tEnd": 10259.0
   },
   {
    "callsign": "FIRE3",
@@ -573,8 +573,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 35763,
    "count": 105,
-   "tStart": 14380.0,
-   "tEnd": 14763.0
+   "tStart": 10780.0,
+   "tEnd": 11163.0
   },
   {
    "callsign": "FIRE3",
@@ -583,8 +583,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 35868,
    "count": 168,
-   "tStart": 15077.0,
-   "tEnd": 15820.0
+   "tStart": 11477.0,
+   "tEnd": 12220.0
   },
   {
    "callsign": "FIRE3",
@@ -593,8 +593,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 36036,
    "count": 246,
-   "tStart": 15821.0,
-   "tEnd": 17031.0
+   "tStart": 12221.0,
+   "tEnd": 13431.0
   },
   {
    "callsign": "FIRE3",
@@ -603,8 +603,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 36282,
    "count": 227,
-   "tStart": 17036.0,
-   "tEnd": 17932.0
+   "tStart": 13436.0,
+   "tEnd": 14332.0
   },
   {
    "callsign": "FIRE3",
@@ -613,8 +613,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 36509,
    "count": 339,
-   "tStart": 18397.0,
-   "tEnd": 19833.0
+   "tStart": 14797.0,
+   "tEnd": 16233.0
   },
   {
    "callsign": "FIRE3",
@@ -623,8 +623,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 36848,
    "count": 357,
-   "tStart": 19834.0,
-   "tEnd": 21310.0
+   "tStart": 16234.0,
+   "tEnd": 17710.0
   },
   {
    "callsign": "FIRE3",
@@ -633,8 +633,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 37205,
    "count": 268,
-   "tStart": 21311.0,
-   "tEnd": 22488.0
+   "tStart": 17711.0,
+   "tEnd": 18888.0
   },
   {
    "callsign": "FIRE3",
@@ -643,8 +643,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 37473,
    "count": 172,
-   "tStart": 22997.0,
-   "tEnd": 23490.0
+   "tStart": 19397.0,
+   "tEnd": 19890.0
   },
   {
    "callsign": "FIRE3",
@@ -653,8 +653,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 37645,
    "count": 101,
-   "tStart": 23895.0,
-   "tEnd": 24140.0
+   "tStart": 20295.0,
+   "tEnd": 20540.0
   },
   {
    "callsign": "FIRE3",
@@ -663,8 +663,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 37746,
    "count": 280,
-   "tStart": 24486.0,
-   "tEnd": 25269.0
+   "tStart": 20886.0,
+   "tEnd": 21669.0
   },
   {
    "callsign": "FIRE3",
@@ -673,8 +673,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 38026,
    "count": 510,
-   "tStart": 25271.0,
-   "tEnd": 26692.0
+   "tStart": 21671.0,
+   "tEnd": 23092.0
   },
   {
    "callsign": "FIRE3",
@@ -683,8 +683,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 38536,
    "count": 468,
-   "tStart": 27067.0,
-   "tEnd": 28376.0
+   "tStart": 23467.0,
+   "tEnd": 24776.0
   },
   {
    "callsign": "FIRE3",
@@ -693,8 +693,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 39004,
    "count": 464,
-   "tStart": 28384.0,
-   "tEnd": 29731.0
+   "tStart": 24784.0,
+   "tEnd": 26131.0
   },
   {
    "callsign": "FIRE3",
@@ -703,8 +703,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 39468,
    "count": 516,
-   "tStart": 30107.0,
-   "tEnd": 31704.0
+   "tStart": 26507.0,
+   "tEnd": 28104.0
   },
   {
    "callsign": "FIRE3",
@@ -713,8 +713,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 39984,
    "count": 330,
-   "tStart": 31707.0,
-   "tEnd": 32813.0
+   "tStart": 28107.0,
+   "tEnd": 29213.0
   },
   {
    "callsign": "FIRE4",
@@ -723,8 +723,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 40314,
    "count": 231,
-   "tStart": 13612.0,
-   "tEnd": 14724.0
+   "tStart": 10012.0,
+   "tEnd": 11124.0
   },
   {
    "callsign": "FIRE4",
@@ -733,8 +733,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 40545,
    "count": 270,
-   "tStart": 15063.0,
-   "tEnd": 16254.0
+   "tStart": 11463.0,
+   "tEnd": 12654.0
   },
   {
    "callsign": "FIRE4",
@@ -743,8 +743,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 40815,
    "count": 339,
-   "tStart": 16834.0,
-   "tEnd": 18293.0
+   "tStart": 13234.0,
+   "tEnd": 14693.0
   },
   {
    "callsign": "FIRE4",
@@ -753,8 +753,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 41154,
    "count": 552,
-   "tStart": 18294.0,
-   "tEnd": 20050.0
+   "tStart": 14694.0,
+   "tEnd": 16450.0
   },
   {
    "callsign": "FIRE4",
@@ -763,8 +763,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 41706,
    "count": 129,
-   "tStart": 20051.0,
-   "tEnd": 20502.0
+   "tStart": 16451.0,
+   "tEnd": 16902.0
   },
   {
    "callsign": "FIRE4",
@@ -773,8 +773,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 41835,
    "count": 609,
-   "tStart": 20969.0,
-   "tEnd": 23448.0
+   "tStart": 17369.0,
+   "tEnd": 19848.0
   },
   {
    "callsign": "FIRE4",
@@ -783,8 +783,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 42444,
    "count": 72,
-   "tStart": 23854.0,
-   "tEnd": 24053.0
+   "tStart": 20254.0,
+   "tEnd": 20453.0
   },
   {
    "callsign": "FIRE4",
@@ -793,8 +793,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 42516,
    "count": 81,
-   "tStart": 24542.0,
-   "tEnd": 24783.0
+   "tStart": 20942.0,
+   "tEnd": 21183.0
   },
   {
    "callsign": "FIRE4",
@@ -803,8 +803,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 42597,
    "count": 252,
-   "tStart": 25393.0,
-   "tEnd": 26075.0
+   "tStart": 21793.0,
+   "tEnd": 22475.0
   },
   {
    "callsign": "FIRE4",
@@ -813,8 +813,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 42849,
    "count": 513,
-   "tStart": 26078.0,
-   "tEnd": 27695.0
+   "tStart": 22478.0,
+   "tEnd": 24095.0
   },
   {
    "callsign": "FIRE4",
@@ -823,8 +823,8 @@
    "operator": "Los Angeles Fire Department",
    "start": 43362,
    "count": 430,
-   "tStart": 27697.0,
-   "tEnd": 28931.0
+   "tStart": 24097.0,
+   "tEnd": 25331.0
   },
   {
    "callsign": "N15LA",
@@ -833,8 +833,8 @@
    "operator": "Los Angeles County Fire Department",
    "start": 43792,
    "count": 243,
-   "tStart": 18321.0,
-   "tEnd": 19536.0
+   "tStart": 14721.0,
+   "tEnd": 15936.0
   },
   {
    "callsign": "N15LA",
@@ -843,8 +843,8 @@
    "operator": "Los Angeles County Fire Department",
    "start": 44035,
    "count": 892,
-   "tStart": 29964.0,
-   "tEnd": 33968.0
+   "tStart": 26364.0,
+   "tEnd": 30368.0
   },
   {
    "callsign": "N190LA",
@@ -853,8 +853,8 @@
    "operator": "Los Angeles County Fire Department",
    "start": 44927,
    "count": 1697,
-   "tStart": 17663.0,
-   "tEnd": 22770.0
+   "tStart": 14063.0,
+   "tEnd": 19170.0
   },
   {
    "callsign": "N190LA",
@@ -863,8 +863,8 @@
    "operator": "Los Angeles County Fire Department",
    "start": 46624,
    "count": 1796,
-   "tStart": 25638.0,
-   "tEnd": 32252.0
+   "tStart": 22038.0,
+   "tEnd": 28652.0
   },
   {
    "callsign": "N190LA",
@@ -873,8 +873,8 @@
    "operator": "Los Angeles County Fire Department",
    "start": 48420,
    "count": 482,
-   "tStart": 33040.0,
-   "tEnd": 36015.0
+   "tStart": 29440.0,
+   "tEnd": 32415.0
   },
   {
    "callsign": "N190LA",
@@ -883,8 +883,8 @@
    "operator": "Los Angeles County Fire Department",
    "start": 48902,
    "count": 508,
-   "tStart": 47874.0,
-   "tEnd": 49533.0
+   "tStart": 44274.0,
+   "tEnd": 45933.0
   },
   {
    "callsign": "N238PJ",
@@ -893,8 +893,8 @@
    "operator": "PJ Helicopters",
    "start": 49410,
    "count": 504,
-   "tStart": 38480.0,
-   "tEnd": 40171.0
+   "tStart": 34880.0,
+   "tEnd": 36571.0
   },
   {
    "callsign": "N261CG",
@@ -903,8 +903,8 @@
    "operator": "Coulson Aviation",
    "start": 49914,
    "count": 1812,
-   "tStart": 31325.0,
-   "tEnd": 38342.0
+   "tStart": 27725.0,
+   "tEnd": 34742.0
   },
   {
    "callsign": "N261CG",
@@ -913,8 +913,8 @@
    "operator": "Coulson Aviation",
    "start": 51726,
    "count": 1687,
-   "tStart": 45131.0,
-   "tEnd": 51750.0
+   "tStart": 41531.0,
+   "tEnd": 48150.0
   },
   {
    "callsign": "N37242",
@@ -923,8 +923,8 @@
    "operator": "Sol Aerial Surveys",
    "start": 53413,
    "count": 1538,
-   "tStart": 3812.0,
-   "tEnd": 11913.0
+   "tStart": 212.0,
+   "tEnd": 8313.0
   },
   {
    "callsign": "N37242",
@@ -933,8 +933,8 @@
    "operator": "Sol Aerial Surveys",
    "start": 54951,
    "count": 2147,
-   "tStart": 22013.0,
-   "tEnd": 35679.0
+   "tStart": 18413.0,
+   "tEnd": 32079.0
   },
   {
    "callsign": "N412FA",
@@ -943,8 +943,8 @@
    "operator": "Orange County Fire Authority",
    "start": 57098,
    "count": 2189,
-   "tStart": 42900.0,
-   "tEnd": 49598.0
+   "tStart": 39300.0,
+   "tEnd": 45998.0
   },
   {
    "callsign": "N42CU",
@@ -953,8 +953,8 @@
    "operator": "Coulson Aviation",
    "start": 59287,
    "count": 348,
-   "tStart": 45802.0,
-   "tEnd": 47288.0
+   "tStart": 42202.0,
+   "tEnd": 43688.0
   },
   {
    "callsign": "N43CU",
@@ -963,8 +963,8 @@
    "operator": "Coulson Aviation",
    "start": 59635,
    "count": 405,
-   "tStart": 18044.0,
-   "tEnd": 19349.0
+   "tStart": 14444.0,
+   "tEnd": 15749.0
   },
   {
    "callsign": "N43CU",
@@ -973,8 +973,8 @@
    "operator": "Coulson Aviation",
    "start": 60040,
    "count": 501,
-   "tStart": 19351.0,
-   "tEnd": 20825.0
+   "tStart": 15751.0,
+   "tEnd": 17225.0
   },
   {
    "callsign": "N43CU",
@@ -983,8 +983,8 @@
    "operator": "Coulson Aviation",
    "start": 60541,
    "count": 675,
-   "tStart": 20827.0,
-   "tEnd": 23066.0
+   "tStart": 17227.0,
+   "tEnd": 19466.0
   },
   {
    "callsign": "N462DF",
@@ -993,8 +993,8 @@
    "operator": "California Department of Forestry",
    "start": 61216,
    "count": 62,
-   "tStart": 31111.0,
-   "tEnd": 31410.0
+   "tStart": 27511.0,
+   "tEnd": 27810.0
   },
   {
    "callsign": "N462DF",
@@ -1003,8 +1003,8 @@
    "operator": "California Department of Forestry",
    "start": 61278,
    "count": 428,
-   "tStart": 33347.0,
-   "tEnd": 34778.0
+   "tStart": 29747.0,
+   "tEnd": 31178.0
   },
   {
    "callsign": "N462DF",
@@ -1013,8 +1013,8 @@
    "operator": "California Department of Forestry",
    "start": 61706,
    "count": 289,
-   "tStart": 37267.0,
-   "tEnd": 39200.0
+   "tStart": 33667.0,
+   "tEnd": 35600.0
   },
   {
    "callsign": "N484AS",
@@ -1023,8 +1023,8 @@
    "operator": "Unknown",
    "start": 61995,
    "count": 584,
-   "tStart": 12641.0,
-   "tEnd": 17057.0
+   "tStart": 9041.0,
+   "tEnd": 13457.0
   },
   {
    "callsign": "N484AS",
@@ -1033,8 +1033,8 @@
    "operator": "Unknown",
    "start": 62579,
    "count": 3605,
-   "tStart": 43928.0,
-   "tEnd": 53723.0
+   "tStart": 40328.0,
+   "tEnd": 50123.0
   },
   {
    "callsign": "N491NC",
@@ -1043,8 +1043,8 @@
    "operator": "Unknown",
    "start": 66184,
    "count": 3385,
-   "tStart": 36941.0,
-   "tEnd": 46046.0
+   "tStart": 33341.0,
+   "tEnd": 42446.0
   },
   {
    "callsign": "N491NC",
@@ -1053,8 +1053,8 @@
    "operator": "Unknown",
    "start": 69569,
    "count": 3087,
-   "tStart": 51673.0,
-   "tEnd": 60251.0
+   "tStart": 48073.0,
+   "tEnd": 56651.0
   },
   {
    "callsign": "N604PG",
@@ -1063,8 +1063,8 @@
    "operator": "Pacific Gas & Electric",
    "start": 72656,
    "count": 334,
-   "tStart": 22469.0,
-   "tEnd": 24037.0
+   "tStart": 18869.0,
+   "tEnd": 20437.0
   },
   {
    "callsign": "N604PG",
@@ -1073,8 +1073,8 @@
    "operator": "Pacific Gas & Electric",
    "start": 72990,
    "count": 317,
-   "tStart": 24041.0,
-   "tEnd": 25205.0
+   "tStart": 20441.0,
+   "tEnd": 21605.0
   },
   {
    "callsign": "N604PG",
@@ -1083,8 +1083,8 @@
    "operator": "Pacific Gas & Electric",
    "start": 73307,
    "count": 337,
-   "tStart": 25207.0,
-   "tEnd": 26343.0
+   "tStart": 21607.0,
+   "tEnd": 22743.0
   },
   {
    "callsign": "N604PG",
@@ -1093,8 +1093,8 @@
    "operator": "Pacific Gas & Electric",
    "start": 73644,
    "count": 524,
-   "tStart": 26349.0,
-   "tEnd": 28006.0
+   "tStart": 22749.0,
+   "tEnd": 24406.0
   },
   {
    "callsign": "N604PG",
@@ -1103,8 +1103,8 @@
    "operator": "Pacific Gas & Electric",
    "start": 74168,
    "count": 353,
-   "tStart": 28007.0,
-   "tEnd": 29179.0
+   "tStart": 24407.0,
+   "tEnd": 25579.0
   },
   {
    "callsign": "N604PG",
@@ -1113,8 +1113,8 @@
    "operator": "Pacific Gas & Electric",
    "start": 74521,
    "count": 262,
-   "tStart": 29180.0,
-   "tEnd": 30298.0
+   "tStart": 25580.0,
+   "tEnd": 26698.0
   },
   {
    "callsign": "N7095B",
@@ -1123,8 +1123,8 @@
    "operator": "Siller Helicopters ",
    "start": 74783,
    "count": 355,
-   "tStart": 23041.0,
-   "tEnd": 24762.0
+   "tStart": 19441.0,
+   "tEnd": 21162.0
   },
   {
    "callsign": "N7095B",
@@ -1133,8 +1133,8 @@
    "operator": "Siller Helicopters ",
    "start": 75138,
    "count": 462,
-   "tStart": 24767.0,
-   "tEnd": 26603.0
+   "tStart": 21167.0,
+   "tEnd": 23003.0
   },
   {
    "callsign": "N7095B",
@@ -1143,8 +1143,8 @@
    "operator": "Siller Helicopters ",
    "start": 75600,
    "count": 823,
-   "tStart": 26610.0,
-   "tEnd": 29392.0
+   "tStart": 23010.0,
+   "tEnd": 25792.0
   },
   {
    "callsign": "N7095B",
@@ -1153,8 +1153,8 @@
    "operator": "Siller Helicopters ",
    "start": 76423,
    "count": 250,
-   "tStart": 29395.0,
-   "tEnd": 30671.0
+   "tStart": 25795.0,
+   "tEnd": 27071.0
   },
   {
    "callsign": "N70VC",
@@ -1163,8 +1163,8 @@
    "operator": "Ventura County Fire Protection",
    "start": 76673,
    "count": 97,
-   "tStart": 7351.0,
-   "tEnd": 7859.0
+   "tStart": 3751.0,
+   "tEnd": 4259.0
   },
   {
    "callsign": "N70VC",
@@ -1173,8 +1173,8 @@
    "operator": "Ventura County Fire Protection",
    "start": 76770,
    "count": 95,
-   "tStart": 24428.0,
-   "tEnd": 24991.0
+   "tStart": 20828.0,
+   "tEnd": 21391.0
   },
   {
    "callsign": "N70VC",
@@ -1183,8 +1183,8 @@
    "operator": "Ventura County Fire Protection",
    "start": 76865,
    "count": 248,
-   "tStart": 27259.0,
-   "tEnd": 28354.0
+   "tStart": 23659.0,
+   "tEnd": 24754.0
   },
   {
    "callsign": "N70VC",
@@ -1193,8 +1193,8 @@
    "operator": "Ventura County Fire Protection",
    "start": 77113,
    "count": 437,
-   "tStart": 30003.0,
-   "tEnd": 31997.0
+   "tStart": 26403.0,
+   "tEnd": 28397.0
   },
   {
    "callsign": "N70VC",
@@ -1203,8 +1203,8 @@
    "operator": "Ventura County Fire Protection",
    "start": 77550,
    "count": 561,
-   "tStart": 37612.0,
-   "tEnd": 39811.0
+   "tStart": 34012.0,
+   "tEnd": 36211.0
   },
   {
    "callsign": "N76CG",
@@ -1213,8 +1213,8 @@
    "operator": "Coulson Aviation",
    "start": 78111,
    "count": 1986,
-   "tStart": 30155.0,
-   "tEnd": 36056.0
+   "tStart": 26555.0,
+   "tEnd": 32456.0
   },
   {
    "callsign": "N76CG",
@@ -1223,8 +1223,8 @@
    "operator": "Coulson Aviation",
    "start": 80097,
    "count": 2525,
-   "tStart": 44758.0,
-   "tEnd": 51707.0
+   "tStart": 41158.0,
+   "tEnd": 48107.0
   },
   {
    "callsign": "N822LA",
@@ -1233,8 +1233,8 @@
    "operator": "Los Angeles County Fire Department",
    "start": 82622,
    "count": 1679,
-   "tStart": 17661.0,
-   "tEnd": 22732.0
+   "tStart": 14061.0,
+   "tEnd": 19132.0
   },
   {
    "callsign": "N822LA",
@@ -1243,8 +1243,8 @@
    "operator": "Los Angeles County Fire Department",
    "start": 84301,
    "count": 1941,
-   "tStart": 23631.0,
-   "tEnd": 29474.0
+   "tStart": 20031.0,
+   "tEnd": 25874.0
   },
   {
    "callsign": "N822LA",
@@ -1253,8 +1253,8 @@
    "operator": "Los Angeles County Fire Department",
    "start": 86242,
    "count": 39,
-   "tStart": 30089.0,
-   "tEnd": 30214.0
+   "tStart": 26489.0,
+   "tEnd": 26614.0
   },
   {
    "callsign": "N822LA",
@@ -1263,8 +1263,8 @@
    "operator": "Los Angeles County Fire Department",
    "start": 86281,
    "count": 128,
-   "tStart": 31350.0,
-   "tEnd": 32033.0
+   "tStart": 27750.0,
+   "tEnd": 28433.0
   },
   {
    "callsign": "N822LA",
@@ -1273,8 +1273,8 @@
    "operator": "Los Angeles County Fire Department",
    "start": 86409,
    "count": 580,
-   "tStart": 32035.0,
-   "tEnd": 34284.0
+   "tStart": 28435.0,
+   "tEnd": 30684.0
   },
   {
    "callsign": "N822LA",
@@ -1283,8 +1283,8 @@
    "operator": "Los Angeles County Fire Department",
    "start": 86989,
    "count": 790,
-   "tStart": 37459.0,
-   "tEnd": 40781.0
+   "tStart": 33859.0,
+   "tEnd": 37181.0
   },
   {
    "callsign": "N8PQ",
@@ -1293,8 +1293,8 @@
    "operator": "Elkhorn Aviation Inc.",
    "start": 87779,
    "count": 5039,
-   "tStart": 20988.0,
-   "tEnd": 35983.0
+   "tStart": 17388.0,
+   "tEnd": 32383.0
   },
   {
    "callsign": "QUE243",
@@ -1303,8 +1303,8 @@
    "operator": "Gouvernement du Quebec",
    "start": 92818,
    "count": 627,
-   "tStart": 12899.0,
-   "tEnd": 14911.0
+   "tStart": 9299.0,
+   "tEnd": 11311.0
   },
   {
    "callsign": "QUE243",
@@ -1313,8 +1313,8 @@
    "operator": "Gouvernement du Quebec",
    "start": 93445,
    "count": 1451,
-   "tStart": 14912.0,
-   "tEnd": 21658.0
+   "tStart": 11312.0,
+   "tEnd": 18058.0
   },
   {
    "callsign": "QUE245",
@@ -1323,8 +1323,8 @@
    "operator": "Gouvernement du Quebec",
    "start": 94896,
    "count": 949,
-   "tStart": 12868.0,
-   "tEnd": 15603.0
+   "tStart": 9268.0,
+   "tEnd": 12003.0
   },
   {
    "callsign": "QUE245",
@@ -1333,8 +1333,8 @@
    "operator": "Gouvernement du Quebec",
    "start": 95845,
    "count": 504,
-   "tStart": 15647.0,
-   "tEnd": 17181.0
+   "tStart": 12047.0,
+   "tEnd": 13581.0
   },
   {
    "callsign": "QUE245",
@@ -1343,8 +1343,8 @@
    "operator": "Gouvernement du Quebec",
    "start": 96349,
    "count": 565,
-   "tStart": 17182.0,
-   "tEnd": 18781.0
+   "tStart": 13582.0,
+   "tEnd": 15181.0
   },
   {
    "callsign": "QUE245",
@@ -1353,8 +1353,8 @@
    "operator": "Gouvernement du Quebec",
    "start": 96914,
    "count": 700,
-   "tStart": 18782.0,
-   "tEnd": 20844.0
+   "tStart": 15182.0,
+   "tEnd": 17244.0
   },
   {
    "callsign": "QUE245",
@@ -1363,8 +1363,8 @@
    "operator": "Gouvernement du Quebec",
    "start": 97614,
    "count": 285,
-   "tStart": 20847.0,
-   "tEnd": 21716.0
+   "tStart": 17247.0,
+   "tEnd": 18116.0
   },
   {
    "callsign": "QUE245",
@@ -1373,8 +1373,8 @@
    "operator": "Gouvernement du Quebec",
    "start": 97899,
    "count": 571,
-   "tStart": 26604.0,
-   "tEnd": 28509.0
+   "tStart": 23004.0,
+   "tEnd": 24909.0
   },
   {
    "callsign": "QUE245",
@@ -1383,8 +1383,8 @@
    "operator": "Gouvernement du Quebec",
    "start": 98470,
    "count": 196,
-   "tStart": 28512.0,
-   "tEnd": 29196.0
+   "tStart": 24912.0,
+   "tEnd": 25596.0
   },
   {
    "callsign": "QUE245",
@@ -1393,8 +1393,8 @@
    "operator": "Gouvernement du Quebec",
    "start": 98666,
    "count": 183,
-   "tStart": 33632.0,
-   "tEnd": 34499.0
+   "tStart": 30032.0,
+   "tEnd": 30899.0
   },
   {
    "callsign": "QUE245",
@@ -1403,8 +1403,8 @@
    "operator": "Gouvernement du Quebec",
    "start": 98849,
    "count": 109,
-   "tStart": 34831.0,
-   "tEnd": 35516.0
+   "tStart": 31231.0,
+   "tEnd": 31916.0
   },
   {
    "callsign": "QUE245",
@@ -1413,8 +1413,8 @@
    "operator": "Gouvernement du Quebec",
    "start": 98958,
    "count": 514,
-   "tStart": 35843.0,
-   "tEnd": 37491.0
+   "tStart": 32243.0,
+   "tEnd": 33891.0
   },
   {
    "callsign": "T95",
@@ -1423,8 +1423,8 @@
    "operator": "California Department of Forestry",
    "start": 99472,
    "count": 553,
-   "tStart": 11249.0,
-   "tEnd": 14510.0
+   "tStart": 7649.0,
+   "tEnd": 10910.0
   },
   {
    "callsign": "T95",
@@ -1433,8 +1433,8 @@
    "operator": "California Department of Forestry",
    "start": 100025,
    "count": 436,
-   "tStart": 15044.0,
-   "tEnd": 17116.0
+   "tStart": 11444.0,
+   "tEnd": 13516.0
   },
   {
    "callsign": "T95",
@@ -1443,8 +1443,8 @@
    "operator": "California Department of Forestry",
    "start": 100461,
    "count": 632,
-   "tStart": 17672.0,
-   "tEnd": 20137.0
+   "tStart": 14072.0,
+   "tEnd": 16537.0
   },
   {
    "callsign": "T95",
@@ -1453,8 +1453,8 @@
    "operator": "California Department of Forestry",
    "start": 101093,
    "count": 539,
-   "tStart": 22891.0,
-   "tEnd": 25243.0
+   "tStart": 19291.0,
+   "tEnd": 21643.0
   },
   {
    "callsign": "T95",
@@ -1463,8 +1463,8 @@
    "operator": "California Department of Forestry",
    "start": 101632,
    "count": 474,
-   "tStart": 26152.0,
-   "tEnd": 28284.0
+   "tStart": 22552.0,
+   "tEnd": 24684.0
   },
   {
    "callsign": "T95",
@@ -1473,8 +1473,8 @@
    "operator": "California Department of Forestry",
    "start": 102106,
    "count": 427,
-   "tStart": 29179.0,
-   "tEnd": 31103.0
+   "tStart": 25579.0,
+   "tEnd": 27503.0
   },
   {
    "callsign": "T95",
@@ -1483,8 +1483,8 @@
    "operator": "California Department of Forestry",
    "start": 102533,
    "count": 508,
-   "tStart": 33827.0,
-   "tEnd": 35981.0
+   "tStart": 30227.0,
+   "tEnd": 32381.0
   },
   {
    "callsign": "T95",
@@ -1493,8 +1493,8 @@
    "operator": "California Department of Forestry",
    "start": 103041,
    "count": 632,
-   "tStart": 37436.0,
-   "tEnd": 40660.0
+   "tStart": 33836.0,
+   "tEnd": 37060.0
   },
   {
    "callsign": "TKR01",
@@ -1503,8 +1503,8 @@
    "operator": "Neptune Aviation Services",
    "start": 103673,
    "count": 482,
-   "tStart": 16876.0,
-   "tEnd": 18797.0
+   "tStart": 13276.0,
+   "tEnd": 15197.0
   },
   {
    "callsign": "TKR01",
@@ -1513,8 +1513,8 @@
    "operator": "Neptune Aviation Services",
    "start": 104155,
    "count": 353,
-   "tStart": 21186.0,
-   "tEnd": 22799.0
+   "tStart": 17586.0,
+   "tEnd": 19199.0
   },
   {
    "callsign": "TKR01",
@@ -1523,8 +1523,8 @@
    "operator": "Neptune Aviation Services",
    "start": 104508,
    "count": 326,
-   "tStart": 23866.0,
-   "tEnd": 25518.0
+   "tStart": 20266.0,
+   "tEnd": 21918.0
   },
   {
    "callsign": "TKR01",
@@ -1533,8 +1533,8 @@
    "operator": "Neptune Aviation Services",
    "start": 104834,
    "count": 456,
-   "tStart": 26654.0,
-   "tEnd": 28519.0
+   "tStart": 23054.0,
+   "tEnd": 24919.0
   },
   {
    "callsign": "TKR01",
@@ -1543,8 +1543,8 @@
    "operator": "Neptune Aviation Services",
    "start": 105290,
    "count": 476,
-   "tStart": 30512.0,
-   "tEnd": 32289.0
+   "tStart": 26912.0,
+   "tEnd": 28689.0
   },
   {
    "callsign": "TKR01",
@@ -1553,8 +1553,8 @@
    "operator": "Neptune Aviation Services",
    "start": 105766,
    "count": 4,
-   "tStart": 33600.0,
-   "tEnd": 33619.0
+   "tStart": 30000.0,
+   "tEnd": 30019.0
   },
   {
    "callsign": "TKR01",
@@ -1563,8 +1563,8 @@
    "operator": "Neptune Aviation Services",
    "start": 105770,
    "count": 476,
-   "tStart": 33621.0,
-   "tEnd": 35463.0
+   "tStart": 30021.0,
+   "tEnd": 31863.0
   },
   {
    "callsign": "TKR01",
@@ -1573,8 +1573,8 @@
    "operator": "Neptune Aviation Services",
    "start": 106246,
    "count": 506,
-   "tStart": 36993.0,
-   "tEnd": 39245.0
+   "tStart": 33393.0,
+   "tEnd": 35645.0
   },
   {
    "callsign": "TKR02",
@@ -1583,8 +1583,8 @@
    "operator": "California Department of Forestry",
    "start": 106752,
    "count": 347,
-   "tStart": 11133.0,
-   "tEnd": 12654.0
+   "tStart": 7533.0,
+   "tEnd": 9054.0
   },
   {
    "callsign": "TKR02",
@@ -1593,8 +1593,8 @@
    "operator": "California Department of Forestry",
    "start": 107099,
    "count": 388,
-   "tStart": 13658.0,
-   "tEnd": 15278.0
+   "tStart": 10058.0,
+   "tEnd": 11678.0
   },
   {
    "callsign": "TKR02",
@@ -1603,8 +1603,8 @@
    "operator": "California Department of Forestry",
    "start": 107487,
    "count": 673,
-   "tStart": 16187.0,
-   "tEnd": 18706.0
+   "tStart": 12587.0,
+   "tEnd": 15106.0
   },
   {
    "callsign": "TKR02",
@@ -1613,8 +1613,8 @@
    "operator": "California Department of Forestry",
    "start": 108160,
    "count": 430,
-   "tStart": 20354.0,
-   "tEnd": 22198.0
+   "tStart": 16754.0,
+   "tEnd": 18598.0
   },
   {
    "callsign": "TKR02",
@@ -1623,8 +1623,8 @@
    "operator": "California Department of Forestry",
    "start": 108590,
    "count": 546,
-   "tStart": 23243.0,
-   "tEnd": 25357.0
+   "tStart": 19643.0,
+   "tEnd": 21757.0
   },
   {
    "callsign": "TKR02",
@@ -1633,8 +1633,8 @@
    "operator": "California Department of Forestry",
    "start": 109136,
    "count": 453,
-   "tStart": 26552.0,
-   "tEnd": 28387.0
+   "tStart": 22952.0,
+   "tEnd": 24787.0
   },
   {
    "callsign": "TKR02",
@@ -1643,8 +1643,8 @@
    "operator": "California Department of Forestry",
    "start": 109589,
    "count": 560,
-   "tStart": 29819.0,
-   "tEnd": 31947.0
+   "tStart": 26219.0,
+   "tEnd": 28347.0
   },
   {
    "callsign": "TKR02",
@@ -1653,8 +1653,8 @@
    "operator": "California Department of Forestry",
    "start": 110149,
    "count": 553,
-   "tStart": 33182.0,
-   "tEnd": 35347.0
+   "tStart": 29582.0,
+   "tEnd": 31747.0
   },
   {
    "callsign": "TKR107",
@@ -1663,8 +1663,8 @@
    "operator": "Erickson Aero Tanker",
    "start": 110702,
    "count": 575,
-   "tStart": 11024.0,
-   "tEnd": 13253.0
+   "tStart": 7424.0,
+   "tEnd": 9653.0
   },
   {
    "callsign": "TKR107",
@@ -1673,8 +1673,8 @@
    "operator": "Erickson Aero Tanker",
    "start": 111277,
    "count": 406,
-   "tStart": 14317.0,
-   "tEnd": 15966.0
+   "tStart": 10717.0,
+   "tEnd": 12366.0
   },
   {
    "callsign": "TKR107",
@@ -1683,8 +1683,8 @@
    "operator": "Erickson Aero Tanker",
    "start": 111683,
    "count": 505,
-   "tStart": 28759.0,
-   "tEnd": 30727.0
+   "tStart": 25159.0,
+   "tEnd": 27127.0
   },
   {
    "callsign": "TKR107",
@@ -1693,8 +1693,8 @@
    "operator": "Erickson Aero Tanker",
    "start": 112188,
    "count": 496,
-   "tStart": 32169.0,
-   "tEnd": 34095.0
+   "tStart": 28569.0,
+   "tEnd": 30495.0
   },
   {
    "callsign": "TKR107",
@@ -1703,8 +1703,8 @@
    "operator": "Erickson Aero Tanker",
    "start": 112684,
    "count": 528,
-   "tStart": 35841.0,
-   "tEnd": 38085.0
+   "tStart": 32241.0,
+   "tEnd": 34485.0
   },
   {
    "callsign": "TKR41",
@@ -1713,8 +1713,8 @@
    "operator": "Neptune Aviation Services",
    "start": 113212,
    "count": 575,
-   "tStart": 11023.0,
-   "tEnd": 13088.0
+   "tStart": 7423.0,
+   "tEnd": 9488.0
   },
   {
    "callsign": "TKR41",
@@ -1723,8 +1723,8 @@
    "operator": "Neptune Aviation Services",
    "start": 113787,
    "count": 9,
-   "tStart": 14078.0,
-   "tEnd": 14096.0
+   "tStart": 10478.0,
+   "tEnd": 10496.0
   },
   {
    "callsign": "TKR41",
@@ -1733,8 +1733,8 @@
    "operator": "Neptune Aviation Services",
    "start": 113796,
    "count": 460,
-   "tStart": 14105.0,
-   "tEnd": 16073.0
+   "tStart": 10505.0,
+   "tEnd": 12473.0
   },
   {
    "callsign": "TKR41",
@@ -1743,8 +1743,8 @@
    "operator": "Neptune Aviation Services",
    "start": 114256,
    "count": 4,
-   "tStart": 17182.0,
-   "tEnd": 17197.0
+   "tStart": 13582.0,
+   "tEnd": 13597.0
   },
   {
    "callsign": "TKR41",
@@ -1753,8 +1753,8 @@
    "operator": "Neptune Aviation Services",
    "start": 114260,
    "count": 759,
-   "tStart": 17200.0,
-   "tEnd": 19813.0
+   "tStart": 13600.0,
+   "tEnd": 16213.0
   },
   {
    "callsign": "TKR41",
@@ -1763,8 +1763,8 @@
    "operator": "Neptune Aviation Services",
    "start": 115019,
    "count": 447,
-   "tStart": 21222.0,
-   "tEnd": 23023.0
+   "tStart": 17622.0,
+   "tEnd": 19423.0
   },
   {
    "callsign": "TKR41",
@@ -1773,8 +1773,8 @@
    "operator": "Neptune Aviation Services",
    "start": 115466,
    "count": 475,
-   "tStart": 24708.0,
-   "tEnd": 26494.0
+   "tStart": 21108.0,
+   "tEnd": 22894.0
   },
   {
    "callsign": "TKR41",
@@ -1783,8 +1783,8 @@
    "operator": "Neptune Aviation Services",
    "start": 115941,
    "count": 424,
-   "tStart": 33692.0,
-   "tEnd": 35565.0
+   "tStart": 30092.0,
+   "tEnd": 31965.0
   },
   {
    "callsign": "TKR41",
@@ -1793,8 +1793,8 @@
    "operator": "Neptune Aviation Services",
    "start": 116365,
    "count": 526,
-   "tStart": 37128.0,
-   "tEnd": 39139.0
+   "tStart": 33528.0,
+   "tEnd": 35539.0
   },
   {
    "callsign": "TKR914",
@@ -1803,8 +1803,8 @@
    "operator": "10 Tanker Air Carrier",
    "start": 116891,
    "count": 514,
-   "tStart": 12802.0,
-   "tEnd": 15473.0
+   "tStart": 9202.0,
+   "tEnd": 11873.0
   },
   {
    "callsign": "TKR914",
@@ -1813,8 +1813,8 @@
    "operator": "10 Tanker Air Carrier",
    "start": 117405,
    "count": 757,
-   "tStart": 17522.0,
-   "tEnd": 20513.0
+   "tStart": 13922.0,
+   "tEnd": 16913.0
   },
   {
    "callsign": "TKR914",
@@ -1823,8 +1823,8 @@
    "operator": "10 Tanker Air Carrier",
    "start": 118162,
    "count": 537,
-   "tStart": 22493.0,
-   "tEnd": 25098.0
+   "tStart": 18893.0,
+   "tEnd": 21498.0
   },
   {
    "callsign": "TKR914",
@@ -1833,8 +1833,8 @@
    "operator": "10 Tanker Air Carrier",
    "start": 118699,
    "count": 614,
-   "tStart": 27212.0,
-   "tEnd": 29952.0
+   "tStart": 23612.0,
+   "tEnd": 26352.0
   },
   {
    "callsign": "TKR914",
@@ -1843,8 +1843,8 @@
    "operator": "10 Tanker Air Carrier",
    "start": 119313,
    "count": 504,
-   "tStart": 32121.0,
-   "tEnd": 34680.0
+   "tStart": 28521.0,
+   "tEnd": 31080.0
   },
   {
    "callsign": "WLDLD28",
@@ -1853,8 +1853,8 @@
    "operator": "Colorado Div. of Fire Prevention",
    "start": 119817,
    "count": 2756,
-   "tStart": 14192.0,
-   "tEnd": 26615.0
+   "tStart": 10592.0,
+   "tEnd": 23015.0
   }
  ]
 }

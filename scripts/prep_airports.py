@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 OUT = ROOT / "public" / "data"
 
-WINDOW_START = datetime(2025, 1, 9, 14, 30, tzinfo=timezone.utc)   # keep in step with prep_flights.py
+WINDOW_START = datetime(2025, 1, 9, 15, 30, tzinfo=timezone.utc)   # keep in step with prep_flights.py
 WINDOW_END = datetime(2025, 1, 10, 14, 30, tzinfo=timezone.utc)
 AIRFIELD_TYPES = {"small_airport", "medium_airport", "large_airport"}
 USE_RADIUS = 2500         # m — ground reports this close count for an airfield

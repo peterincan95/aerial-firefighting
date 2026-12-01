@@ -181,6 +181,7 @@ export function createCameraRig(camera, domElement, terrain, startTarget) {
     setAzimuth(deg) { placeCamera(controls.getDistance(), THREE.MathUtils.degToRad(deg)); },
     get tiltAmount() { return tiltAmountFor(controls.getDistance()); },
     get distance() { return controls.getDistance(); },
+    get azimuth() { return controls.getAzimuthalAngle(); },
     get zoomSpeed() { return controls.zoomSpeed; },
   };
 }

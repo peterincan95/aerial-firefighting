@@ -29,6 +29,17 @@ export const CONFIG = {
   airportColor: '#ffffff',
   airportMarkerSize: 14,       // px
   airportMarkerOpacity: 0.8,
+  // Airport labels: upright billboards when tilted, lying on the ground in the overview
+  labelFont: "Futura, 'Futura PT', Jost, sans-serif",   // Jost is bundled as the free fallback
+  labelFontWeight: 500,
+  labelSize: 16,               // px — font size
+  labelGap: 4,                 // px between the marker and the text
+  labelOpacity: 1,
+  labelShadow: 0.6,            // opacity of the soft dark shadow behind the text
+  labelPadding: 6,             // px — labels closer than this to a busier airport's label hide
+  labelFadeTime: 0.4,          // s — fade when a label hides or reappears
+  labelStandStart: 0.35,       // tilt amount (0–1) where labels start to stand up…
+  labelStandEnd: 0.8,          // …and where they're fully upright
 
   // Lighting
   skyColor: '#c4d3e0',
@@ -38,6 +49,23 @@ export const CONFIG = {
   sunIntensity: 0.65,          // weak key light so relief stays readable
   aoIntensity: 1.35,              // strength of the baked sky-view occlusion
   exposure: 1.35,
+
+  // Time of day: light follows the real sun over the scene at the playback time
+  sceneLatitude: 34.07,        // fire area, for the sun position
+  sceneLongitude: -118.54,
+  daylightStrength: 1,         // 0 = always the daytime look, 1 = full day/night cycle
+  sunFollowsTime: true,        // sun light comes from the real sun azimuth
+  sunMinElevation: 15,         // degrees — the light's direction never goes lower than this
+  // Look by sun elevation (degrees). Intensities multiply skyIntensity / sunIntensity; tints
+  // multiply skyColor / sunColor. Interpolated smoothly between stops.
+  daylightStops: [
+    { elevation: -18, skyIntensity: 0.4, sunIntensity: 0.35, skyTint: '#8fa3d8', sunTint: '#a6b8e8' },   // night
+    { elevation: -8, skyIntensity: 0.5, sunIntensity: 0.4, skyTint: '#a0a6d4', sunTint: '#b4aade' },     // nautical twilight
+    { elevation: -2, skyIntensity: 0.68, sunIntensity: 0.55, skyTint: '#d0b8cc', sunTint: '#ffa77a' },   // civil twilight
+    { elevation: 3, skyIntensity: 0.82, sunIntensity: 0.9, skyTint: '#f6d2b4', sunTint: '#ffb070' },     // sunrise / sunset
+    { elevation: 12, skyIntensity: 0.94, sunIntensity: 1, skyTint: '#fcebd8', sunTint: '#ffd8aa' },      // golden hour
+    { elevation: 30, skyIntensity: 1, sunIntensity: 1, skyTint: '#ffffff', sunTint: '#ffffff' },         // day
+  ],
 
   // Trails. Colours by role, in the order of meta.roles (placeholders until roles are settled):
   // Helicopter, Large Air Tanker, Mapping, Super Scooper, Tactical, Tanker, Very Large Air Tanker
@@ -73,7 +101,8 @@ export const CONFIG = {
   northReorientTime: 1.5,        // s — time to swing back to north-up
   minZoomDistance: 1500,       // m from the ground point at screen centre
   maxZoomDistance: 600000,
-  startZoomDistance: 70000,
+  startZoomDistance: 253000,
+  startTarget: { x: 19100, z: 92250 },   // world m — ground point at the centre of the opening view
   startAzimuth: 0,             // degrees, 0 = looking north
   nearPlaneFactor: 0.005,      // near plane = zoom distance × this
   farPlaneFactor: 30,          // far plane = zoom distance × this
@@ -88,7 +117,7 @@ export const CONFIG = {
   motionBlur: 1.45,            // fraction of each frame's camera motion smeared
   motionBlurMax: 0.06,         // cap on blur length, fraction of screen
 
-  // Playback (data spans 24 h)
+  // Playback (data spans 23 h, 07:30 Jan 9 – 06:30 Jan 10 Pacific)
   speeds: [60, 300, 900, 1800, 3600],
   defaultSpeed: 300,
   keyboardStep: 600,           // s per arrow-key press
