@@ -207,7 +207,7 @@ export function createAircraftList(root, { traces, tracks, roles, onPin }) {
     const active = [];
     for (const a of aircraft) {
       const tr = activeTrack(a, time);
-      if (tr || a.callsign === pinned) active.push({ a, since: tr ? tr.tStart : -Infinity });
+      if (tr) active.push({ a, since: tr.tStart });
     }
     active.sort((p, q) => p.since - q.since || p.a.callsign.localeCompare(q.a.callsign));
     const keep = new Set(active.map((p) => p.a.callsign));
@@ -240,20 +240,19 @@ export function createAircraftList(root, { traces, tracks, roles, onPin }) {
       const now = performance.now();
       if (!force && now - last < REFRESH_MS) return;
       last = now;
+      // A pinned aircraft is let go once it isn't flying: it landed, or the playhead jumped
+      // outside its flight
+      if (pinned) {
+        const a = aircraft.find((x) => x.callsign === pinned);
+        if (a && !activeTrack(a, t)) setPinned(null);
+      }
       refreshRows();
       refreshValues();
     },
     refreshColours() { for (const row of rows.values()) applyColour(row); renderLegend(); },
     unpin() { if (pinned) setPinned(null); },
-    // After a jump in time: let go of a pinned aircraft that isn't flying at the new time.
-    // (During playback a pinned aircraft that lands stays pinned, with the camera on it.)
-    seek(t) {
-      if (pinned) {
-        const a = aircraft.find((x) => x.callsign === pinned);
-        if (a && !activeTrack(a, t)) setPinned(null);
-      }
-      this.update(t, true);
-    },
+    // After a jump in time, update straight away (unpinning if need be) rather than on the next tick
+    seek(t) { this.update(t, true); },
     // World position of an aircraft at time t (y in metres, before exaggeration)
     positionOf(callsign, t, out) {
       const a = aircraft.find((x) => x.callsign === callsign);
