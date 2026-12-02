@@ -118,6 +118,7 @@ const fragmentShader = /* glsl */ `
   uniform float uFadeTime;
   uniform float uFloor;
   uniform float uHeadIntensity;
+  uniform float uLifetime;
 
   varying float vT;
   varying float vSide;
@@ -130,6 +131,8 @@ const fragmentShader = /* glsl */ `
     float age = max(uTime - vT, 0.0);
     float head = exp(-age / uHeadLength);
     float tail = mix(uFloor, 1.0, exp(-age / uFadeTime));
+    // Gone completely after uLifetime, fading out over its last quarter
+    tail *= 1.0 - smoothstep(uLifetime * 0.75, uLifetime, age);
     float edge = 1.0 - smoothstep(0.35, 1.0, abs(vSide));
 
     vec3 col = mix(vColor, uHeadColor, head * 0.85);
@@ -148,9 +151,12 @@ const fragmentShader = /* glsl */ `
 `;
 
 const depthFragmentShader = /* glsl */ `
+  uniform float uTime;
+  uniform float uLifetime;
   varying float vSide;
+  varying float vT;
   void main() {
-    if (abs(vSide) > 0.6) discard;
+    if (abs(vSide) > 0.6 || uTime - vT > uLifetime) discard;   // no depth for faded-out trail
     gl_FragColor = vec4(0.0);
   }
 `;
@@ -212,6 +218,7 @@ export function createTrails(traces, tracks) {
       uHeadLength: { value: CONFIG.headLength },
       uFadeTime: { value: CONFIG.fadeTime },
       uFloor: { value: CONFIG.trailFloor },
+      uLifetime: { value: CONFIG.trailLifetime },
       uHeadIntensity: { value: CONFIG.trailHeadIntensity },
       uRoleColors: { value: roleColorArray() },
       uHeadColor: { value: new THREE.Color(CONFIG.headColor) },
@@ -263,6 +270,7 @@ export function createTrails(traces, tracks) {
       uniforms.uHeadLength.value = CONFIG.headLength;
       uniforms.uFadeTime.value = CONFIG.fadeTime;
       uniforms.uFloor.value = CONFIG.trailFloor;
+      uniforms.uLifetime.value = CONFIG.trailLifetime;
       uniforms.uHeadIntensity.value = CONFIG.trailHeadIntensity;
       uniforms.uRoleColors.value = roleColorArray();
     },

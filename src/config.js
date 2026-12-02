@@ -113,6 +113,8 @@ export const CONFIG = {
   headLength: 35,              // s — length of the bright streak
   fadeTime: 1800,              // s — time for the trail to decay to its floor
   trailFloor: 0.05,            // remaining brightness of old trail (0–1)
+  trailLifetime: 32400,        // s — trails are gone completely this long after being flown (9 h),
+                               //     fading out over the last quarter
   trailHeadIntensity: 0.85,     // extra brightness at the streak head (stacks additively)
 
   // Head points
@@ -139,6 +141,8 @@ export const CONFIG = {
   zoomSpeed: 2.2,              // wheel zoom speed at its fastest (middle of the tilt transition)
   zoomSpeedEnds: 0.35,         // zoom speed at the min / max distances, as a fraction of zoomSpeed
   zoomMomentum: 0.3,           // s — how long a wheel flick keeps zooming (decay time constant)
+  touchZoomSpeed: 1,           // pinch zoom: 1 = the map follows the fingers, higher = faster
+  touchTwistSpeed: 1,          // two-finger twist: 1 = the map turns as far as the fingers
   northLockTilt: 0.35,         // below this tilt amount (0–1) rotation is off and the view turns north
   northReorientTime: 1.5,        // s — time to swing back to north-up
   minZoomDistance: 1500,       // m from the ground point at screen centre
@@ -164,8 +168,8 @@ export const CONFIG = {
 
   // Playback (data spans 16.5 h, 07:30 Jan 9 – 00:00 Jan 10 Pacific)
   autoplay: true,              // start playing as soon as the app has loaded
-  speeds: [60, 300, 900, 1800, 3600],
-  defaultSpeed: 300,
+  speeds: [60, 120, 240, 600],
+  defaultSpeed: 240,
   keyboardStep: 600,           // s per arrow-key press
   timeZone: 'America/Los_Angeles',
   locale: 'en-US',
