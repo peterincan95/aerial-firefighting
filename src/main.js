@@ -10,7 +10,9 @@ import { createTerrain, BLEND_MODES } from './terrain.js';
 import { createTrails } from './trails.js';
 import { createHeads } from './heads.js';
 import { createAirports } from './airports.js';
-import { createAirportLabels } from './labels.js';
+import { createLabels } from './labels.js';
+import { createDips } from './dips.js';
+import { createBackground } from './background.js';
 import { createDaylight } from './daylight.js';
 import { createPerimeters } from './perimeters.js';
 import { createTimeline } from './timeline.js';
@@ -21,6 +23,7 @@ import { createCameraRig } from './camera.js';
 import '@fontsource/roboto/400.css';
 import '@fontsource/roboto/500.css';
 import '@fontsource/roboto/700.css';
+import '@fontsource/roboto-condensed/500.css';   // airport labels
 import './style.css';
 
 document.title = COPY.pageTitle;
@@ -31,8 +34,8 @@ loadingEl.querySelector('.loading-text').textContent = COPY.loading;
 async function init() {
   const json = (file) => fetch(CONFIG.dataPath + file).then((r) => r.json());
   const bin = (file) => fetch(CONFIG.dataPath + file).then((r) => r.arrayBuffer());
-  const [meta, airportList, perimeterInfo] = await Promise.all([
-    json('meta.json'), json('airports.json'), json('perimeters.json'),
+  const [meta, airportList, perimeterInfo, places, dipSites] = await Promise.all([
+    json('meta.json'), json('airports.json'), json('perimeters.json'), json('places.json'), json('dips.json'),
   ]);
   const perimeterData = bin(perimeterInfo.file);
   const traces = new Float32Array(
@@ -47,8 +50,8 @@ async function init() {
   renderer.toneMappingExposure = CONFIG.exposure;
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(CONFIG.background);
   scene.fog = new THREE.FogExp2(CONFIG.fogColor, 0);   // density follows zoom (see loop)
+  const background = createBackground(scene);           // also sets the fog colour
 
   // Everything geographic sits in one group so vertical exaggeration applies uniformly
   const world = new THREE.Group();
@@ -72,6 +75,9 @@ async function init() {
   const airports = createAirports(airportList, terrain);
   world.add(airports.points);
 
+  const dips = createDips(dipSites, terrain);
+  world.add(dips.points);
+
   const trails = createTrails(traces, meta.tracks);
   world.add(trails.mesh, trails.depthMesh);
 
@@ -82,7 +88,7 @@ async function init() {
   // Opening view: top-down over the region, from CONFIG.startTarget / startZoomDistance
   const startPoint = new THREE.Vector3(CONFIG.startTarget.x, 0, CONFIG.startTarget.z);
 
-  const labels = await createAirportLabels(airportList, terrain, renderer);
+  const labels = await createLabels(airportList, places, terrain, renderer);
 
   const camera = new THREE.PerspectiveCamera(40, 1, 10, 1e6);
   const rig = createCameraRig(camera, canvas, terrain, startPoint);
@@ -188,7 +194,10 @@ async function init() {
       // sky / sun lights are set every frame by the time-of-day lighting, from these values
       { id: 'lighting', title: P.groupLighting, controls: [
         { key: 'exposure', label: P.exposure, min: 0.3, max: 3, step: 0.05, unit: '×',
-          apply: (v) => { renderer.toneMappingExposure = v; } },
+          apply: (v) => { renderer.toneMappingExposure = v; background.refresh(); } },
+        { key: 'backgroundCenter', label: P.backgroundCenter, color: true, apply: () => background.refresh() },
+        { key: 'backgroundEdge', label: P.backgroundEdge, color: true, apply: () => background.refresh() },
+        { key: 'fogColor', label: P.fogColor, color: true, apply: () => background.refresh() },
         { key: 'skyIntensity', label: P.skyIntensity, min: 0, max: 5, step: 0.05, apply: noop },
         { key: 'sunIntensity', label: P.sunIntensity, min: 0, max: 4, step: 0.05, apply: noop },
         { key: 'daylightStrength', label: P.daylightStrength, min: 0, max: 1, step: 0.05, ...pct, apply: noop },
@@ -229,6 +238,25 @@ async function init() {
         { key: 'labelOpacity', label: P.labelOpacity, min: 0, max: 1, step: 0.01, ...pct, apply: noop },
         { key: 'labelStandStart', label: P.labelStandStart, min: 0, max: 1, step: 0.05, ...pct, apply: noop },
         { key: 'labelStandEnd', label: P.labelStandEnd, min: 0, max: 1, step: 0.05, ...pct, apply: noop },
+      ] },
+      { id: 'dips', title: P.groupDips, controls: [
+        { key: 'dipColor', label: P.dipColor, color: true, apply: () => dips.refresh() },
+        { key: 'dipMarkerSize', label: P.dipMarkerSize, min: 4, max: 40, step: 1, unit: 'px', apply: () => dips.refresh() },
+        { key: 'dipMarkerOpacity', label: P.dipMarkerOpacity, min: 0, max: 1, step: 0.01, ...pct,
+          apply: () => dips.refresh() },
+        { key: 'dipFadeStart', label: P.dipFadeStart, min: 5000, max: 280000, step: 5000, scale: 1 / 1000, unit: 'km',
+          apply: noop },
+        { key: 'dipFadeEnd', label: P.dipFadeEnd, min: 1500, max: 280000, step: 500, scale: 1 / 1000, unit: 'km',
+          apply: noop },
+      ] },
+      { id: 'places', title: P.groupPlaces, controls: [
+        { key: 'placeLabelOpacity', label: P.placeLabelOpacity, min: 0, max: 1, step: 0.01, ...pct, apply: noop },
+        { key: 'placeMajorCount', label: P.placeMajorCount, min: 0, max: places.major.length, step: 1, apply: noop },
+        { key: 'placeMajorSize', label: P.placeMajorSize, min: 6, max: 40, step: 0.5, unit: 'px', apply: noop },
+        { key: 'placeMinorCount', label: P.placeMinorCount, min: 0, max: places.minor.length, step: 1, apply: noop },
+        { key: 'placeMinorSize', label: P.placeMinorSize, min: 6, max: 40, step: 0.5, unit: 'px', apply: noop },
+        { key: 'placeMinorDistance', label: P.placeMinorDistance, min: 5000, max: 280000, step: 5000,
+          scale: 1 / 1000, unit: 'km', apply: noop },
       ] },
       { id: 'perimeters', title: P.groupPerimeters, controls: [
         { key: 'perimeterFillColor', label: P.perimeterFillColor, color: true, apply: () => perimeters.refresh() },
@@ -304,6 +332,8 @@ async function init() {
     terrain.setLodScale(h * pr, camera.fov);
     heads.setPixelRatio(pr);
     airports.setPixelRatio(pr);
+    dips.setViewport(h * pr, pr);
+    background.setSize(w * pr, h * pr);
     perimeters.setPixelRatio(pr);
     labels.setViewportHeight(h * pr);
   }
@@ -327,10 +357,11 @@ async function init() {
     terrain.update(rig.tiltAmount, sky);
     rig.update(dt);
     scene.fog.density = CONFIG.fogAmount / rig.distance;
+    dips.setZoom(rig.distance);
     fx.update(dt, rig.tiltAmount, rig.distance, t);
     composer.render();
     // Labels go on top of the finished frame, untouched by post-processing
-    labels.update(camera, rig.tiltAmount, rig.azimuth);
+    labels.update(camera, rig.tiltAmount, rig.azimuth, rig.distance);
     picker.update(t);
     renderer.autoClear = false;
     renderer.setRenderTarget(null);
@@ -343,7 +374,7 @@ async function init() {
 
   // Handy for tuning from the dev console (dev server only)
   if (import.meta.env.DEV) {
-    window.__viz = { scene, camera, rig, terrain, trails, heads, airports, labels, daylight, perimeters, timeline, aircraftList, picker, bloom, fx, meta, renderer, composer, world, CONFIG };
+    window.__viz = { scene, camera, rig, terrain, trails, heads, airports, labels, daylight, perimeters, dips, timeline, aircraftList, picker, bloom, fx, meta, renderer, composer, world, CONFIG };
   }
 }
 
