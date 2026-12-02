@@ -3,8 +3,11 @@ export const CONFIG = {
   dataPath: `${import.meta.env.BASE_URL}data/`,   // works from any host folder
 
   // Scene
-  background: '#05070a',
-  fogColor: '#05070a',
+  // Background: radial gradient from the bottom middle of the screen to the far corners. These
+  // and the fog colour are the colours as they appear on screen (tone mapping is undone first).
+  backgroundCenter: '#232527',
+  backgroundEdge: '#161a1e',
+  fogColor: '#161a1e',         // what distant terrain fades into
   fogAmount: 0.17,             // fog density × zoom distance, so haze looks the same at every zoom
 
   // Terrain
@@ -37,7 +40,8 @@ export const CONFIG = {
   airportMarkerSize: 14,       // px
   airportMarkerOpacity: 0.8,
   // Airport labels: upright billboards when tilted, lying on the ground in the overview
-  labelFont: "Roboto, sans-serif",   // bundled (@fontsource/roboto), like the rest of the UI
+  labelFont: "Roboto, sans-serif",   // place labels; bundled (@fontsource/roboto), like the rest of the UI
+  airportLabelFont: "'Roboto Condensed', sans-serif",   // bundled (@fontsource/roboto-condensed)
   labelFontWeight: 500,
   labelSize: 16,               // px — font size
   labelGap: 4,                 // px between the marker and the text
@@ -47,6 +51,22 @@ export const CONFIG = {
   labelFadeTime: 0.4,          // s — fade when a label hides or reappears
   labelStandStart: 0.35,       // tilt amount (0–1) where labels start to stand up…
   labelStandEnd: 0.8,          // …and where they're fully upright
+
+  // Helicopter dip sites (dips.json): droplet markers, no labels
+  dipColor: '#ffffff',
+  dipMarkerSize: 16,           // px
+  dipMarkerOpacity: 0.7,
+  dipFadeStart: 70000,         // m — droplets start to appear when zoomed in closer than this…
+  dipFadeEnd: 40000,           // m — …and are at full opacity closer than this
+
+  // Place labels (places.json): always flat on the ground, in labelFont. Counts take the first
+  // N candidates of each tier; distances are the zoom distance below which a tier shows.
+  placeLabelOpacity: 0.7,
+  placeMajorCount: 6,          // most populous cities in the scene, always shown
+  placeMajorSize: 18,          // px
+  placeMinorCount: 8,          // most populous cities near the fire
+  placeMinorSize: 14,          // px
+  placeMinorDistance: 120000,  // m
 
   // Fire perimeters, draped on the terrain and morphing from one mapped version to the next
   perimeterFillColor: '#6e1111',

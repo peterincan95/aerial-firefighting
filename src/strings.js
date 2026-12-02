@@ -62,6 +62,9 @@ export const PANEL_COPY = {
 
   groupLighting: 'Lighting & atmosphere',
   exposure: 'Exposure',
+  backgroundCenter: 'Background centre',
+  backgroundEdge: 'Background edge',
+  fogColor: 'Haze colour',
   skyIntensity: 'Sky light (midday)',
   sunIntensity: 'Sun light (midday)',
   daylightStrength: 'Day/night cycle',
@@ -90,6 +93,21 @@ export const PANEL_COPY = {
   labelOpacity: 'Label opacity',
   labelStandStart: 'Labels start standing at tilt',
   labelStandEnd: 'Labels upright at tilt',
+
+  groupDips: 'Dip sites',
+  dipColor: 'Droplet colour',
+  dipMarkerSize: 'Droplet size',
+  dipMarkerOpacity: 'Droplet opacity',
+  dipFadeStart: 'Droplets appear below zoom',
+  dipFadeEnd: 'Droplets full below zoom',
+
+  groupPlaces: 'Place labels',
+  placeLabelOpacity: 'Opacity',
+  placeMajorCount: 'Big cities shown',
+  placeMajorSize: 'Big city size',
+  placeMinorCount: 'Other cities shown',
+  placeMinorSize: 'Other city size',
+  placeMinorDistance: 'Other cities below zoom',
 
   groupPerimeters: 'Fire perimeters',
   perimeterFillColor: 'Fill colour',
