@@ -215,6 +215,8 @@ async function init() {
         { key: 'fadeTime', label: P.fadeTime, min: 60, max: 14400, step: 60, scale: 1 / 60, unit: 'min',
           apply: () => trails.refresh() },
         { key: 'trailFloor', label: P.trailFloor, min: 0, max: 1, step: 0.01, ...pct, apply: () => trails.refresh() },
+        { key: 'trailLifetime', label: P.trailLifetime, min: 1800, max: 59400, step: 1800, scale: 1 / 3600, unit: 'h',
+          apply: () => trails.refresh() },
         { key: 'headPointSize', label: P.headPointSize, min: 1, max: 30, step: 0.5, unit: 'px', apply: () => heads.refresh() },
         { key: 'headPointIntensity', label: P.headPointIntensity, min: 0, max: 4, step: 0.05,
           apply: () => heads.refresh() },
@@ -292,6 +294,8 @@ async function init() {
         { key: 'zoomSpeed', label: P.zoomSpeed, min: 0.1, max: 4, step: 0.05, unit: '×', apply: noop },
         { key: 'zoomSpeedEnds', label: P.zoomSpeedEnds, min: 0.05, max: 1, step: 0.05, ...pct, apply: noop },
         { key: 'zoomMomentum', label: P.zoomMomentum, min: 0.02, max: 1.5, step: 0.02, unit: 's', apply: noop },
+        { key: 'touchZoomSpeed', label: P.touchZoomSpeed, min: 0.25, max: 3, step: 0.05, unit: '×', apply: noop },
+        { key: 'touchTwistSpeed', label: P.touchTwistSpeed, min: 0.25, max: 3, step: 0.05, unit: '×', apply: noop },
       ] },
       { id: 'effects', title: P.groupEffects, controls: [
         { key: 'bloomStrength', label: P.bloomStrength, min: 0, max: 2, step: 0.01,

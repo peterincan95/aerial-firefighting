@@ -21,15 +21,18 @@ panel isn't included in production builds.
 
 ## Controls
 
-- **Scroll / pinch:** zoom, with momentum. Tilt follows zoom, from top-down
-  when zoomed out to `tiltMax` degrees when zoomed in.
+- **Scroll / pinch:** zoom (the wheel with momentum; a pinch follows the
+  fingers). Tilt follows zoom, from top-down when zoomed out to `tiltMax`
+  degrees when zoomed in.
 - **Left-drag / one finger:** pan.
-- **Right-drag / two fingers:** orbit around the centre of the view. Only when
-  zoomed in; the overview always turns back to north-up.
+- **Right-drag / two-finger twist:** orbit around the centre of the view. Only
+  when zoomed in; the overview always turns back to north-up.
 - **Timeline:** starts playing on load (`autoplay`); play/pause, scrub, playback speed. Space plays/pauses, arrow
   keys step 10 min.
 - **Aircraft list:** the aircraft in the air at the current time. Expand a row
-  for details; its pin has the camera follow that aircraft until it lands.
+  for details; its pin has the camera follow that aircraft. A pinned aircraft
+  stays in the list and pinned after it lands; jumping the timeline outside its
+  flight unpins it.
 - **Aircraft in the scene:** hovering one rings it in white; a click opens its
   details in the list, a double-click pins it (camera follows).
 - **Fire button (top right):** zooms to the fire.
@@ -73,8 +76,8 @@ panel isn't included in production builds.
   next one; fill and stroke have their own colour and opacity, a blend mode and
   an optional glow.
 - **Trails** (`src/trails.js`) are one instanced draw call coloured by
-  aircraft role. The shader hides future segments and fades by age, so
-  scrubbing only changes a uniform.
+  aircraft role. The shader hides future segments and fades by age (gone
+  completely after `trailLifetime`, 9 h), so scrubbing only changes a uniform.
 - **Camera** (`src/camera.js`) is OrbitControls with tilt tied to zoom, a
   zoom-speed ramp, wheel momentum and a north lock when zoomed out.
 - **Post effects** (`src/fx.js`): the scene renders once to a target with a

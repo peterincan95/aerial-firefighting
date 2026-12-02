@@ -78,6 +78,7 @@ export const PANEL_COPY = {
   trailHeadIntensity: 'Streak brightness',
   fadeTime: 'Fade time',
   trailFloor: 'Faded trail brightness',
+  trailLifetime: 'Trails gone after',
   headPointSize: 'Aircraft dot size',
   headPointIntensity: 'Aircraft dot brightness',
   hoverRadius: 'Hover reach',
@@ -134,6 +135,8 @@ export const PANEL_COPY = {
   zoomSpeed: 'Zoom speed (peak)',
   zoomSpeedEnds: 'Zoom speed at the ends',
   zoomMomentum: 'Zoom momentum',
+  touchZoomSpeed: 'Pinch zoom speed',
+  touchTwistSpeed: 'Twist turn speed',
 
   groupEffects: 'Effects',
   bloomStrength: 'Bloom',
