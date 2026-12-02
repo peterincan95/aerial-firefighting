@@ -48,6 +48,18 @@ panel isn't included in production builds.
   (`src/labels.js`) that stands upright when the view is tilted and lies flat
   on the ground in the overview. Labels are drawn after post-processing so they
   stay crisp, and labels that would overlap a busier airport's fade out.
+- **Dip sites** (`src/dips.js`): a constant-size white droplet at each place
+  helicopters filled up, with no label, drawn over the terrain and fading in as
+  you zoom in.
+- **Background** (`src/background.js`): a radial gradient from the bottom
+  middle of the screen. Its colours and the haze colour are run backwards
+  through the tone mapping, so they appear on screen exactly as set.
+- **Place labels** (`src/labels.js`, always flat on the ground, slightly
+  transparent; airport labels use Roboto Condensed to set them apart): the
+  most populous cities in the scene always, and more cities near the fire,
+  smaller, once zoomed in below `placeMinorDistance`. Overlaps are settled in
+  the order big cities, airports, other cities. How many of each show is set
+  in `config.js`.
 - **Time of day** (`src/daylight.js`): the sun's real position over the
   scene at the playback time sets the sky and sun light brightness and colour
   (night, twilight, golden hour, day; stops in `config.js`) and the sun's
@@ -84,6 +96,11 @@ Python (GDAL, numpy, scipy, pandas, pyproj, requests). Only
   time it became current (`GDB_FROM_DATE` / `GDB_TO_DATE`).
 - `airport_locations.json` and `runway_locations.json`: airport points
   (OurAirports) and FAA runway polygons.
+- `InlandWater/Water_Clip.shp`: OpenStreetMap water polygons; open water
+  (lakes, reservoirs, rivers) is added to the water mask.
+- `dip_points.geojson`: incident map points; the dip sites are kept.
+- `incorporated_places.json`: Census incorporated places with population
+  (Esri JSON, Web Mercator).
 
 Then run, in order:
 
@@ -96,7 +113,11 @@ Then run, in order:
    the time window, and their runways.
 5. `scripts/prep_perimeters.py`: a signed-distance field for each perimeter
    version current during the time window.
-6. `scripts/prep_water.py`: a water mask for each terrain level.
+6. `scripts/prep_water.py`: a water mask for each terrain level: the ocean,
+   plus lakes, reservoirs and rivers of at least 5,000 m² (no wetlands).
+7. `scripts/prep_places.py`: label candidates: the most populous cities, and
+   the most populous cities within 25 km of the fire.
+8. `scripts/prep_dips.py`: the helicopter dip sites.
 
 ## Deploying
 
