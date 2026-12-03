@@ -3,16 +3,14 @@ import { CONFIG } from './config.js';
 
 // Airports the firefighting aircraft used (public/data/airports.json, from prep_airports.py).
 // Runways are painted into the terrain shader (see terrain.setRunways); each airport also gets a
-// ring marker of constant screen size so it stays findable when the runways are too small to see.
+// ring marker of constant screen size so it stays findable when the runways are too small to see,
+// drawn over the terrain rather than into it.
 
 const vertexShader = /* glsl */ `
   uniform float uSize;
   uniform float uPixelRatio;
-  uniform float uLift;
   void main() {
     vec4 mv = modelViewMatrix * vec4(position, 1.0);
-    // Pull the marker a little toward the camera so it isn't buried in the terrain at its foot
-    mv.xyz *= 1.0 - uLift;
     gl_Position = projectionMatrix * mv;
     gl_PointSize = uSize * uPixelRatio;
   }
@@ -50,7 +48,6 @@ export function createAirports(airports, terrain) {
   const uniforms = {
     uSize: { value: CONFIG.airportMarkerSize },
     uPixelRatio: { value: 1 },
-    uLift: { value: 0.01 },
     uColor: { value: new THREE.Color(CONFIG.airportColor) },
     uOpacity: { value: CONFIG.airportMarkerOpacity },
   };
@@ -59,6 +56,9 @@ export function createAirports(airports, terrain) {
     vertexShader,
     fragmentShader,
     transparent: true,
+    // Drawn over the terrain, like the labels and dip sites, so the slope around an airport
+    // never cuts into the ring
+    depthTest: false,
     depthWrite: false,
   });
   const points = new THREE.Points(geom, material);
