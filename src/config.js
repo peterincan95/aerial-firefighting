@@ -145,13 +145,13 @@ export const CONFIG = {
   touchTwistSpeed: 1,          // two-finger twist: 1 = the map turns as far as the fingers
   northLockTilt: 0.35,         // below this tilt amount (0–1) rotation is off and the view turns north
   northReorientTime: 1.5,        // s — time to swing back to north-up
-  minZoomDistance: 1500,       // m from the ground point at screen centre
+  minZoomDistance: 12000,      // m from the ground point at screen centre
   maxZoomDistance: 280000,
   startZoomDistance: 253000,
   startTarget: { x: 19100, z: 92250 },   // world m — ground point at the centre of the opening view
   fireViewTarget: { x: 4000, z: 101500 },  // world m — centre of the "zoom to fire" view
   fireViewDistance: 45000,     // m — zoom distance of the "zoom to fire" view
-  followDistance: 8000,        // m — zoom distance when the camera starts following an aircraft
+  followDistance: 12000,       // m — zoom distance when the camera starts following an aircraft
   cameraFlyTime: 2.5,          // s — length of camera moves to the fire / to a followed aircraft
   nearPlaneFactor: 0.005,      // near plane = zoom distance × this
   farPlaneFactor: 30,          // far plane = zoom distance × this
