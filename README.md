@@ -50,7 +50,8 @@ panel isn't included in production builds.
   airport also has a constant-size ring marker and a name label
   (`src/labels.js`) that stands upright when the view is tilted and lies flat
   on the ground in the overview. Labels are drawn after post-processing so they
-  stay crisp, and labels that would overlap a busier airport's fade out.
+  stay pure white; each is blurred in its own shader to match the depth of
+  field at its distance, and labels that would overlap a busier airport's fade out.
 - **Dip sites** (`src/dips.js`): a constant-size white droplet at each place
   helicopters filled up, with no label, drawn over the terrain and fading in as
   you zoom in.

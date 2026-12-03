@@ -365,7 +365,7 @@ async function init() {
     fx.update(dt, rig.tiltAmount, rig.distance, t);
     composer.render();
     // Labels go on top of the finished frame, untouched by post-processing
-    labels.update(camera, rig.tiltAmount, rig.azimuth, rig.distance);
+    labels.update(camera, rig.tiltAmount, rig.azimuth, rig.distance, fx.dof);
     picker.update(t);
     renderer.autoClear = false;
     renderer.setRenderTarget(null);
