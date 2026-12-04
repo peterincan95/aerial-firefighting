@@ -33,9 +33,18 @@ panel isn't included in production builds.
   for details; its pin has the camera follow that aircraft. A pinned aircraft
   stays in the list and pinned after it lands; jumping the timeline outside its
   flight unpins it.
+- **Visualize menu (top of the list):** colours the trails and aircraft dots by
+  aircraft type (default), altitude or speed (`src/colorBy.js`). The
+  variables use Fabio Crameri's Scientific Colour Maps
+  (`@vizhub/scientific-colormaps`); pick the map for each in the dev panel's
+  Colour schemes section or in `config.js`. The list rows keep the type colours. Hovering or focusing a type in the legend
+  shows its description (`COPY.roleDescriptions` in `src/strings.js`).
 - **Aircraft in the scene:** hovering one rings it in white; a click opens its
   details in the list, a double-click pins it (camera follows).
 - **Fire button (top right):** zooms to the fire.
+- **Info window:** opens on load with some context and how to use the app
+  (`src/info.js`, copy in `src/strings.js`); playback starts when it's closed.
+  The info button beside the fire button opens it again.
 
 ## How it works
 
@@ -47,7 +56,7 @@ panel isn't included in production builds.
   with a selectable blend mode.
 - **Airports** (`src/airports.js`): runways are painted into the terrain
   shader as filtered rectangles, so they sit on the surface at every LOD; each
-  airport also has a constant-size ring marker and a name label
+  airport also has a constant-size airplane marker (pointing up the screen) and a name label
   (`src/labels.js`) that stands upright when the view is tilted and lies flat
   on the ground in the overview. Labels are drawn after post-processing so they
   stay pure white; each is blurred in its own shader to match the depth of

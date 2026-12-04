@@ -21,6 +21,39 @@ export const COPY = {
   aircraftAltitude: 'alt:',
   aircraftSpeed: 'speed:',
   aircraftFlightTime: 'flight time:',
+  // Info window, shown on load and from the info button
+  infoLabel: 'About this map',
+  infoTitle: 'One day over the Palisades Fire',
+  infoContext: 'The Palisades Fire broke out on January 7, 2025, in the hills above the Pacific Palisades neighborhood and became one of the most destructive wildfires in Los Angeles history. This map shows one day of flights by the dozens of firefighting aircraft tracked over the region on January 9.',
+  infoSteps: [
+    'Drag to pan and scroll or pinch to zoom. Right-drag or twist two fingers to turn the view when zoomed in.',
+    'Press play or drag the timeline to move through the day; − and + change the playback speed.',
+    'Click an aircraft on the map or in the list to see its details. Double-click it, or click its pin, to follow it.',
+    'Click Visualize to colour the flight paths by aircraft type, altitude or speed.',
+    'Press the fire button to jump to the Palisades fire.',
+  ],
+  infoClose: 'Start exploring',
+  // Colour-by menu (labels from the fieldSelect mockup) and the ramp legend's units
+  visualizeLabel: 'Visualize',
+  variables: {
+    type: 'type',
+    altitude: 'altitude',
+    heading: 'heading',
+    speed: 'speed',
+  },
+  units: {
+    altitude: 'ft',
+    heading: '°',
+    speed: 'kt',
+  },
+  // Shown when hovering an aircraft type in the legend, keyed by the name the legend shows
+  roleDescriptions: {
+    Helicopter: 'Rotorcraft that carry water either in buckets or internal tanks',
+    Tanker: 'Converted military and commercial aircraft that drop fire retardand chemicals ahead of the fire to create a barrier',
+    Mapping: 'Aircraft using cameras and infra-red sensors to map the boundary of the fire',
+    'Super Scooper': 'Large flying boats that are able to refil their tanks from bodies of water without returning to an airport',
+    Tactical: 'Aircraft coordinating operations from high above the fire.',
+  },
 };
 
 // Appearance panel labels (dev server only; not included in production builds)
@@ -84,6 +117,14 @@ export const PANEL_COPY = {
   hoverRadius: 'Hover reach',
   hoverRingSize: 'Hover ring size',
   hoverRingWidth: 'Hover ring width',
+
+  groupColourSchemes: 'Colour schemes',
+  altitudeScheme: 'Altitude',
+  headingScheme: 'Heading (cyclic)',
+  speedScheme: 'Speed',
+  reversed: '(reversed)',
+  colorAltitudeMax: 'Altitude ramp top',
+  colorSpeedMax: 'Speed ramp top',
 
   groupAirports: 'Airports',
   runwayOpacity: 'Runway opacity',

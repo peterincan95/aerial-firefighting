@@ -9,6 +9,7 @@ import { COPY, PANEL_COPY } from './strings.js';
 import { createTerrain, BLEND_MODES } from './terrain.js';
 import { createTrails } from './trails.js';
 import { createHeads } from './heads.js';
+import { createColorBy, schemeOptions } from './colorBy.js';
 import { createAirports } from './airports.js';
 import { createLabels } from './labels.js';
 import { createDips } from './dips.js';
@@ -18,6 +19,7 @@ import { createPerimeters } from './perimeters.js';
 import { createTimeline } from './timeline.js';
 import { createAircraftList } from './aircraftList.js';
 import { createAircraftPicker } from './aircraftPicker.js';
+import { createInfo } from './info.js';
 import { createCameraFx } from './fx.js';
 import { createCameraRig } from './camera.js';
 import '@fontsource/roboto/400.css';
@@ -78,10 +80,11 @@ async function init() {
   const dips = createDips(dipSites, terrain);
   world.add(dips.points);
 
-  const trails = createTrails(traces, meta.tracks);
+  const colorBy = createColorBy(traces, meta.tracks);
+  const trails = createTrails(traces, meta.tracks, colorBy);
   world.add(trails.mesh, trails.depthMesh);
 
-  const heads = createHeads(traces, meta.tracks);
+  const heads = createHeads(traces, meta.tracks, colorBy);
   world.add(heads.points);
 
   // ---------- Camera ----------
@@ -126,6 +129,7 @@ async function init() {
     traces,
     tracks: meta.tracks,
     roles: meta.roles,
+    colorBy,
     onPin(callsign) {
       if (!callsign) { rig.stopFollowing(); return; }
       rig.follow((out) => {
@@ -229,6 +233,18 @@ async function init() {
           key: 'roleColors', index: i, label: role, color: true,
           apply: () => { trails.refresh(); heads.refresh(); aircraftList.refreshColours(); },
         })) },
+      { id: 'colourSchemes', title: P.groupColourSchemes, controls: [
+        ...['altitude', 'speed'].map((v) => ({
+          key: `${v}Scheme`, label: P[`${v}Scheme`],
+          options: schemeOptions().map((name) => ({
+            value: name, label: name.endsWith('_r') ? `${name.slice(0, -2)} ${P.reversed}` : name })),
+          apply: () => colorBy.refresh(),
+        })),
+        { key: 'colorAltitudeMax', label: P.colorAltitudeMax, min: 2000, max: 40000, step: 1000, unit: 'ft',
+          apply: () => colorBy.refresh() },
+        { key: 'colorSpeedMax', label: P.colorSpeedMax, min: 50, max: 600, step: 10, unit: 'kt',
+          apply: () => colorBy.refresh() },
+      ] },
       { id: 'airports', title: P.groupAirports, controls: [
         { key: 'runwayOpacity', label: P.runwayOpacity, min: 0, max: 1, step: 0.01, ...pct, apply: () => airports.refresh() },
         { key: 'airportMarkerSize', label: P.airportMarkerSize, min: 4, max: 40, step: 1, unit: 'px',
@@ -374,11 +390,20 @@ async function init() {
   });
 
   loadingEl.hidden = true;
-  if (CONFIG.autoplay) timeline.setPlaying(true);
+  // The info window opens first; playback starts when it's first closed
+  let started = false;
+  const info = createInfo(document.getElementById('info'), document.getElementById('info-btn'), {
+    onClose() {
+      if (started) return;
+      started = true;
+      if (CONFIG.autoplay) timeline.setPlaying(true);
+    },
+  });
+  info.open();
 
   // Handy for tuning from the dev console (dev server only)
   if (import.meta.env.DEV) {
-    window.__viz = { scene, camera, rig, terrain, trails, heads, airports, labels, daylight, perimeters, dips, timeline, aircraftList, picker, bloom, fx, meta, renderer, composer, world, CONFIG };
+    window.__viz = { scene, camera, rig, terrain, trails, heads, colorBy, airports, labels, daylight, perimeters, dips, timeline, aircraftList, picker, bloom, fx, meta, renderer, composer, world, CONFIG };
   }
 }
 

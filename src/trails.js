@@ -11,6 +11,9 @@ import { CONFIG } from './config.js';
 // several tracks in a row, so time alone can't mark the boundary). Neighbouring points give mitered joins, so consecutive segments meet
 // without overlapping (overlaps double up under additive blending as bright dots).
 //
+// Colour is the role colour, or (when colouring by altitude or speed) a lookup in the
+// colour ramp from colorBy.js, using a third padded buffer of per-point values.
+//
 // Scrubbing only changes uTime: the shader hides future segments, clips the segment that
 // contains "now" so the head moves smoothly, and fades by age.
 
@@ -23,6 +26,8 @@ const vertexShader = /* glsl */ `
   attribute float instanceIdPrev;      // track ids of the four points
   attribute vec4 instanceIds;          // x = start id, y = role, z = end id
   attribute float instanceIdNext;
+  attribute vec4 instanceValStart;     // [altitude, speed, 0, 0] at the two ends
+  attribute vec4 instanceValEnd;
 
   uniform float uTime;
   uniform float uWidth;
@@ -30,6 +35,10 @@ const vertexShader = /* glsl */ `
   uniform float uHeadLength;
   uniform vec2 uResolution;
   uniform vec3 uRoleColors[MAX_ROLES];
+  uniform float uUseRamp;              // 0 = role colours, 1 = colour ramp
+  uniform vec4 uPick;                  // picks the variable out of the values
+  uniform vec2 uRange;                 // value at the ramp's two ends
+  uniform sampler2D uRamp;
 
   varying float vT;
   varying vec3 vColor;
@@ -37,6 +46,11 @@ const vertexShader = /* glsl */ `
 
   #include <common>
   #include <fog_pars_vertex>
+
+  vec3 rampColor(float v) {
+    float u = clamp((v - uRange.x) / (uRange.y - uRange.x), 0.0, 1.0);
+    return texture2D(uRamp, vec2(u, 0.5)).rgb;
+  }
 
   vec2 toScreen(vec4 c) { return c.xy / c.w * uResolution * 0.5; }
 
@@ -105,7 +119,14 @@ const vertexShader = /* glsl */ `
 
     vT = t;
     vSide = corner.y;
-    vColor = uRoleColors[int(instanceIds.y + 0.5)];
+    if (uUseRamp > 0.5) {
+      // value at this corner; the clipped end of the newest segment takes the in-between value
+      float vA = dot(instanceValStart, uPick);
+      float dv = dot(instanceValEnd, uPick) - vA;
+      vColor = rampColor(isEnd ? vA + dv * (tEndC - tA) / (tB - tA) : vA);
+    } else {
+      vColor = uRoleColors[int(instanceIds.y + 0.5)];
+    }
     vec4 mvPosition = isEnd ? mvB : mvA;
     #include <fog_vertex>
   }
@@ -168,8 +189,8 @@ export function roleColorArray() {
 
 export const MAX_ROLES = 8;
 
-// tracks: [{ start, count, role }] in buffer order
-export function createTrails(traces, tracks) {
+// tracks: [{ start, count, role }] in buffer order; colorBy: from createColorBy
+export function createTrails(traces, tracks, colorBy) {
   const pointCount = traces.length / 4;
 
   const geom = new THREE.InstancedBufferGeometry();
@@ -207,6 +228,13 @@ export function createTrails(traces, tracks) {
   geom.setAttribute('instanceIds', new THREE.InterleavedBufferAttribute(idb, 4, 2));   // start id, role, end id, end role
   geom.setAttribute('instanceIdNext', new THREE.InterleavedBufferAttribute(idb, 1, 6));
 
+  // [altitude, speed, 0, 0] per point, padded like the positions
+  const vals = new Float32Array(colorBy.values.length + 8);
+  vals.set(colorBy.values, 4);
+  const vb = new THREE.InstancedInterleavedBuffer(vals, 4, 1);
+  geom.setAttribute('instanceValStart', new THREE.InterleavedBufferAttribute(vb, 4, 4));
+  geom.setAttribute('instanceValEnd', new THREE.InterleavedBufferAttribute(vb, 4, 8));
+
   geom.instanceCount = pointCount - 1;
 
   const uniforms = THREE.UniformsUtils.merge([
@@ -225,6 +253,8 @@ export function createTrails(traces, tracks) {
       uResolution: { value: new THREE.Vector2(1, 1) },
     },
   ]);
+
+  Object.assign(uniforms, colorBy.uniforms);   // the same objects, so ramp changes show at once
 
   const defines = { MAX_ROLES };
   const mat = new THREE.ShaderMaterial({
