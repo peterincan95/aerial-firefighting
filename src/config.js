@@ -108,6 +108,14 @@ export const CONFIG = {
   // Helicopter, Large Air Tanker, Mapping, Super Scooper, Tactical, Tanker, Very Large Air Tanker
   roleColors: ['#4dbbff', '#ff4a3d', '#7dff8a', '#ffe74d', '#d79bff', '#ff4a3d', '#ff4a3d'],
   headColor: '#ffffff',
+  // What colours the trails and aircraft dots: 'type' (roleColors above), 'altitude' or
+  // 'speed'. The variables use Crameri's Scientific Colour Maps by name; add '_r' to reverse
+  // one. The aircraft list keeps roleColors.
+  colorBy: 'type',
+  altitudeScheme: 'imola',
+  speedScheme: 'lajolla',
+  colorAltitudeMax: 20000,     // ft at the top of the altitude ramp
+  colorSpeedMax: 300,          // kt at the top of the speed ramp
   trailWidth: 3.5,             // px
   headWidthBoost: 1.2,         // extra width at the head (multiplier)
   headLength: 35,              // s — length of the bright streak

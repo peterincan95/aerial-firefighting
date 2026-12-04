@@ -1,9 +1,13 @@
 import { CONFIG } from './config.js';
 import { COPY } from './strings.js';
+import { VARIABLES } from './colorBy.js';
 
 // Running list of the aircraft in the air at the current playback time (top left). One row
 // per callsign, tinted with its role colour; a row expands to show type, operator, altitude,
 // ground speed and time since take-off, plus a pin that has the camera follow the aircraft.
+// Above the rows: a menu for what colours the scene (colorBy.js) and its legend: the aircraft
+// types (hover or focus one for a short description) or a colour ramp with its range. The rows
+// always keep the type colours.
 
 const ICON_CARET = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l7 6-7 6z"/></svg>';
 const ICON_PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v2l-1.5 1.5V11l3 3v2H13v5l-1 1-1-1v-5H5.5v-2l3-3V6.5L7 5z"/></svg>';
@@ -23,7 +27,7 @@ function formatDuration(s) {
   return h ? `${h}h${m}m` : `${m}m${sec}s`;
 }
 
-export function createAircraftList(root, { traces, tracks, roles, onPin }) {
+export function createAircraftList(root, { traces, tracks, roles, colorBy, onPin }) {
   // Group tracks (sorties) by callsign, keeping each track's index into `tracks`
   const byCallsign = new Map();
   tracks.forEach((tr, i) => {
@@ -89,15 +93,77 @@ export function createAircraftList(root, { traces, tracks, roles, onPin }) {
   // ---------- DOM ----------
   root.innerHTML = `
     <h2 class="ac-title" id="ac-title">${escapeHtml(COPY.aircraftListTitle)}</h2>
+    <div class="ac-visualize">
+      <label for="ac-colour-by">${escapeHtml(COPY.visualizeLabel)}</label>
+      <select id="ac-colour-by" class="ac-select">
+        ${VARIABLES.map((v) => `<option value="${v}">${escapeHtml(COPY.variables[v])}</option>`).join('')}
+      </select>
+    </div>
     <ul class="ac-legend"></ul>
+    <div class="ac-ramp" hidden>
+      <div class="ac-ramp-bar"></div>
+      <div class="ac-ramp-labels"><span></span><span></span></div>
+    </div>
     <ul class="ac-rows" aria-labelledby="ac-title"></ul>
   `;
   const list = root.querySelector('.ac-rows');
   const legend = root.querySelector('.ac-legend');
+  const rampEl = root.querySelector('.ac-ramp');
+  const select = root.querySelector('.ac-select');
+  select.value = colorBy.mode;
+  select.addEventListener('change', () => colorBy.setMode(select.value));
 
-  // Legend of every role, whatever is flying. Roles that share a colour share an entry,
-  // named by the shortest of them (e.g. the tanker classes all read as "Tanker").
+  // Description box for the legend, on the page body so the list's clipping doesn't cut it off
+  const tip = document.createElement('div');
+  tip.className = 'ac-tip';
+  tip.id = 'ac-tip';
+  tip.setAttribute('role', 'tooltip');
+  tip.hidden = true;
+  document.body.appendChild(tip);
+  let tipFor = null;
+  function showTip(li) {
+    const text = COPY.roleDescriptions[li.dataset.role];
+    if (!text) return;
+    tipFor = li;
+    tip.textContent = text;
+    tip.hidden = false;
+    li.setAttribute('aria-describedby', tip.id);
+    const r = li.getBoundingClientRect();
+    const w = tip.offsetWidth;
+    tip.style.left = `${Math.max(8, Math.min(r.left, window.innerWidth - w - 8))}px`;
+    tip.style.top = `${r.bottom + 6}px`;
+  }
+  function hideTip() {
+    if (!tipFor) return;
+    tipFor.removeAttribute('aria-describedby');
+    tipFor = null;
+    tip.hidden = true;
+  }
+  legend.addEventListener('pointerover', (e) => { const li = e.target.closest('li'); if (li && li !== tipFor) showTip(li); });
+  legend.addEventListener('pointerleave', hideTip);
+  legend.addEventListener('focusin', (e) => showTip(e.target.closest('li')));
+  legend.addEventListener('focusout', hideTip);
+  legend.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideTip(); });
+
+  const compact = (v) => (v >= 1000 ? `${+(v / 1000).toFixed(1)}k` : String(v));
+
+  // Legend: by type, every role whatever is flying (roles that share a colour share an entry,
+  // named by the shortest of them, e.g. the tanker classes all read as "Tanker"); otherwise
+  // the colour ramp with its two ends.
   function renderLegend() {
+    hideTip();
+    const ramp = colorBy.ramp;
+    legend.hidden = !!ramp;
+    rampEl.hidden = !ramp;
+    if (ramp) {
+      rampEl.querySelector('.ac-ramp-bar').style.background = `linear-gradient(to right, ${colorBy.gradient().join(', ')})`;
+      const unit = COPY.units[colorBy.mode];
+      const [lo, hi] = colorBy.displayRange();
+      const ends = rampEl.querySelectorAll('.ac-ramp-labels span');
+      ends[0].textContent = `${compact(lo)} ${unit}`;
+      ends[1].textContent = `${compact(hi)} ${unit}`;
+      return;
+    }
     const byColour = new Map();
     roles.forEach((name, i) => {
       const colour = (CONFIG.roleColors[i] ?? '#888').toLowerCase();
@@ -106,11 +172,12 @@ export function createAircraftList(root, { traces, tracks, roles, onPin }) {
     });
     legend.innerHTML = [...byColour].map(([colour, names]) => {
       const label = names.reduce((a, b) => (b.length < a.length ? b : a));
-      const title = names.length > 1 ? ` title="${escapeHtml(names.join(', '))}"` : '';
-      return `<li style="--role:${colour}"${title}><span class="ac-swatch" aria-hidden="true"></span>${escapeHtml(label)}</li>`;
+      const focus = COPY.roleDescriptions[label] ? ' tabindex="0"' : '';
+      return `<li style="--role:${colour}" data-role="${escapeHtml(label)}"${focus}><span class="ac-swatch" aria-hidden="true"></span>${escapeHtml(label)}</li>`;
     }).join('');
   }
   renderLegend();
+  colorBy.onChange(() => { select.value = colorBy.mode; renderLegend(); });
   const rows = new Map();          // callsign -> { li, details, values }
   let expanded = null;             // callsign
   let pinned = null;               // callsign

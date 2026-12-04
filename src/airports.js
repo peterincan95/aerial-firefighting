@@ -3,8 +3,30 @@ import { CONFIG } from './config.js';
 
 // Airports the firefighting aircraft used (public/data/airports.json, from prep_airports.py).
 // Runways are painted into the terrain shader (see terrain.setRunways); each airport also gets a
-// ring marker of constant screen size so it stays findable when the runways are too small to see,
-// drawn over the terrain rather than into it.
+// marker of constant screen size, an airplane pointing up the screen, so it stays findable when
+// the runways are too small to see. Markers are drawn over the terrain rather than into it.
+
+// Airplane, nose up, in a 24-unit box
+const PLANE_PATH = 'M12 2c.9 0 1.5.8 1.5 1.8V9l8 4.6v2.2l-8-2.4v5l2.2 1.6V22L12 21l-3.7 1v-1.8l2.2-1.6v-5l-8 2.4v-2.2l8-4.6V3.8C10.5 2.8 11.1 2 12 2z';
+
+// White airplane with a soft dark outline for contrast, as a texture for the point sprites
+function planeTexture() {
+  const px = 128;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = px;
+  const ctx = canvas.getContext('2d');
+  const path = new Path2D(PLANE_PATH);
+  ctx.scale(px / 24, px / 24);
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = 2.2;
+  ctx.strokeStyle = 'rgba(0, 0, 0, 0.55)';
+  ctx.stroke(path);
+  ctx.fillStyle = '#ffffff';
+  ctx.fill(path);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.anisotropy = 4;
+  return tex;
+}
 
 const vertexShader = /* glsl */ `
   uniform float uSize;
@@ -19,18 +41,12 @@ const vertexShader = /* glsl */ `
 const fragmentShader = /* glsl */ `
   uniform vec3 uColor;
   uniform float uOpacity;
-  uniform float uSize;
-  uniform float uPixelRatio;
+  uniform sampler2D uIcon;
   void main() {
-    float r = length(gl_PointCoord * 2.0 - 1.0);       // 0 centre, 1 edge
-    float aa = 2.0 / (uSize * uPixelRatio);             // one pixel, in r units
-    float ring = smoothstep(0.55 - aa, 0.55, r) * (1.0 - smoothstep(0.8 - aa, 0.8, r));
-    float dot_ = 1.0 - smoothstep(0.22 - aa, 0.22, r);
-    float halo = (1.0 - smoothstep(0.8, 1.0, r)) * 0.55;   // dark outline for contrast
-    float shape = max(ring, dot_);
-    float alpha = max(shape, halo) * uOpacity;
+    vec4 icon = texture2D(uIcon, vec2(gl_PointCoord.x, 1.0 - gl_PointCoord.y));   // point y runs down
+    float alpha = icon.a * uOpacity;
     if (alpha <= 0.001) discard;
-    gl_FragColor = vec4(uColor * shape, alpha);
+    gl_FragColor = vec4(uColor * icon.r, alpha);        // icon.r: 1 in the plane, 0 in its outline
   }
 `;
 
@@ -50,6 +66,7 @@ export function createAirports(airports, terrain) {
     uPixelRatio: { value: 1 },
     uColor: { value: new THREE.Color(CONFIG.airportColor) },
     uOpacity: { value: CONFIG.airportMarkerOpacity },
+    uIcon: { value: planeTexture() },
   };
   const material = new THREE.ShaderMaterial({
     uniforms,

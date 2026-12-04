@@ -98,6 +98,7 @@ export function createTimeline(root, { duration, startTime, onSeek }) {
 
   window.addEventListener('keydown', (e) => {
     if (e.target instanceof HTMLInputElement && e.target !== range) return;
+    if (document.querySelector('dialog[open]')) return;     // keys belong to the open window
     if (e.code === 'Space') {
       e.preventDefault();
       setPlaying(!state.playing);

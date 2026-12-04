@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import { CONFIG } from './config.js';
 import { roleColorArray } from './trails.js';
 
-// One glowing point per flight track at the aircraft's interpolated position for the current time.
+// One glowing point per flight track at the aircraft's interpolated position for the current time,
+// its halo in the role colour or, when colouring by a variable, that variable's ramp colour.
 
 const vertexShader = /* glsl */ `
   attribute float aAlpha;
@@ -38,7 +39,7 @@ const fragmentShader = /* glsl */ `
   }
 `;
 
-export function createHeads(traces, tracks) {
+export function createHeads(traces, tracks, colorBy) {
   const n = tracks.length;
   const positions = new Float32Array(n * 3);
   const alphas = new Float32Array(n);
@@ -54,8 +55,10 @@ export function createHeads(traces, tracks) {
   const alphaAttr = new THREE.BufferAttribute(alphas, 1).setUsage(THREE.DynamicDrawUsage);
   geom.setAttribute('position', posAttr);
   geom.setAttribute('aAlpha', alphaAttr);
-  const colorAttr = new THREE.BufferAttribute(colors, 3);
+  const colorAttr = new THREE.BufferAttribute(colors, 3).setUsage(THREE.DynamicDrawUsage);
   geom.setAttribute('aColor', colorAttr);
+  colorBy.onChange(() => { if (!colorBy.ramp) { setColors(); colorAttr.needsUpdate = true; } });
+  const vals = colorBy.values;
 
   const uniforms = {
     uSize: { value: CONFIG.headPointSize },
@@ -90,6 +93,7 @@ export function createHeads(traces, tracks) {
   }
 
   function setTime(time) {
+    const ramp = colorBy.ramp;
     for (let i = 0; i < n; i++) {
       const a = tracks[i];
       let alpha = 0;
@@ -105,17 +109,23 @@ export function createHeads(traces, tracks) {
           positions[i * 3 + 1] = traces[o + 1] + (traces[o + 5] - traces[o + 1]) * f;
           positions[i * 3 + 2] = traces[o + 2] + (traces[o + 6] - traces[o + 2]) * f;
           alpha = 1;
+          if (ramp) {
+            const a0 = vals[o + ramp.slot];
+            colorBy.colorAt(a0 + (vals[o + 4 + ramp.slot] - a0) * f, colors, i * 3);
+          }
         } else {
           positions[i * 3] = traces[o];
           positions[i * 3 + 1] = traces[o + 1];
           positions[i * 3 + 2] = traces[o + 2];
           alpha = Math.max(0, 1 - (time - a.tEnd) / CONFIG.headLinger);
+          if (ramp) colorBy.colorAt(vals[o + ramp.slot], colors, i * 3);
         }
       }
       alphas[i] = alpha;
     }
     posAttr.needsUpdate = true;
     alphaAttr.needsUpdate = true;
+    if (ramp) colorAttr.needsUpdate = true;
   }
 
   return {
@@ -128,8 +138,7 @@ export function createHeads(traces, tracks) {
       uniforms.uSize.value = CONFIG.headPointSize;
       uniforms.uIntensity.value = CONFIG.headPointIntensity;
       uniforms.uAttenDistance.value = CONFIG.headAttenDistance;
-      setColors();
-      colorAttr.needsUpdate = true;
+      if (!colorBy.ramp) { setColors(); colorAttr.needsUpdate = true; }
     },
   };
 }
