@@ -56,7 +56,7 @@ panel isn't included in production builds.
   with a selectable blend mode.
 - **Airports** (`src/airports.js`): runways are painted into the terrain
   shader as filtered rectangles, so they sit on the surface at every LOD; each
-  airport also has a constant-size ring marker and a name label
+  airport also has a constant-size airplane marker (pointing up the screen) and a name label
   (`src/labels.js`) that stands upright when the view is tilted and lies flat
   on the ground in the overview. Labels are drawn after post-processing so they
   stay pure white; each is blurred in its own shader to match the depth of
