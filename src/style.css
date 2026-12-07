@@ -99,8 +99,9 @@ html, body {
   width: var(--credit-w);
   min-height: var(--timeline-h);
   display: flex;
-  align-items: center;
-  justify-content: flex-end;
+  flex-direction: column;           /* byline, then data credit */
+  align-items: flex-end;
+  justify-content: center;
   text-align: right;
   font-size: 14px;
   line-height: 1.35;
