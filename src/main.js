@@ -29,7 +29,13 @@ import '@fontsource/roboto-condensed/500.css';   // airport labels
 import './style.css';
 
 document.title = COPY.pageTitle;
-document.getElementById('credit').textContent = COPY.dataCredit;
+// Byline above the data credit
+const creditEl = document.getElementById('credit');
+for (const text of [COPY.byline, COPY.dataCredit]) {
+  const line = document.createElement('span');
+  line.textContent = text;
+  creditEl.appendChild(line);
+}
 const loadingEl = document.getElementById('loading');
 loadingEl.querySelector('.loading-text').textContent = COPY.loading;
 
