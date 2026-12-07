@@ -4,6 +4,7 @@ export const COPY = {
   pageTitle: 'One day over the Palisades Fire',
   loading: 'Loading Scene…',
   loadError: 'Scene failed to load. An error was encountered',
+  byline: 'Peter Atwood, 2026',
   dataCredit: 'Data: FlightAware, Esri',
   // Accessible labels for controls
   playLabel: 'Play',
